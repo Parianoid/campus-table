@@ -15,11 +15,77 @@ import {
 } from "lucide-react";
 import { money, dishes, restaurants } from "@/lib/campus";
 import { payments, resolve } from "@/lib/basket";
-import { gates } from "@/lib/routing";
+import { gates, marketStop } from "@/lib/routing";
 import { expiry } from "@/lib/coupons";
 import { useShop } from "./store";
 import { Empty, Price, Sheet, Step } from "./ui";
 import "./checkout.css";
+function Preview() {
+  const {
+    bill: { route },
+    cart,
+  } = useShop();
+  const stops = route.sequence.map(
+    (name) => restaurants.find((r) => r.name === name) ?? marketStop,
+  );
+  const points = [...stops, gates[cart.gate]];
+  const lats = points.map((p) => p.lat),
+    lngs = points.map((p) => p.lng);
+  function offset(val: number, range: number[]) {
+    const min = Math.min(...range);
+    return (val - min) / (Math.max(...range) - min || 1);
+  }
+  const coords = points.map((p) => [
+    24 + offset(p.lng, lngs) * 294,
+    116 - offset(p.lat, lats) * 95,
+  ]);
+  return (
+    <svg
+      className="routeMap"
+      viewBox="0 0 342 140"
+      role="img"
+      aria-label={
+        "Estimated route for " +
+        route.sequence.join(", ") +
+        " to " +
+        gates[cart.gate].name
+      }
+    >
+      {coords.slice(0, -1).map(([x, y], i) => {
+        const [a, b] = coords[cart.mode === 2 ? i + 1 : coords.length - 1];
+        return (
+          <path
+            key={i}
+            d={`M${x} ${y} L${a} ${b}`}
+            stroke="#be3b00"
+            strokeWidth="2"
+            strokeDasharray="6 4"
+          />
+        );
+      })}
+      {coords.map(([x, y], i) => (
+        <g key={i}>
+          <circle
+            cx={x}
+            cy={y}
+            r="11"
+            fill={i === stops.length ? "#10753b" : "#191919"}
+          />
+          <text
+            textAnchor="middle"
+            fontSize={11}
+            fontWeight={800}
+            fill="white"
+            x={x}
+            y={y + 4}
+          >
+            {i === stops.length ? "✓" : i + 1}
+          </text>
+        </g>
+      ))}
+    </svg>
+  );
+}
 function Merchants() {
   const { cart, change, bill, edit, notify } = useShop();
   const [view, set] = useState("");
@@ -218,9 +284,20 @@ function Merchants() {
 export function Cart() {
   const { cart, change, bill, checkout, busy, offline, sync } = useShop();
   const [payment, select] = useState(payments[0]);
+  const [confirmed, finish] = useState(false);
   const [shared, toggle] = useState(false);
   const { route } = bill;
   const count = bill.groups.length;
+  if (!count && confirmed)
+    return (
+      <div className="empty">
+        <Check className="good pop" size={42} />
+        <h2>Order confirmed</h2>
+        <Link className="chip" href="/orders">
+          Track order
+        </Link>
+      </div>
+    );
   if (!count)
     return (
       <Empty title="Your cart is empty">
@@ -342,10 +419,13 @@ export function Cart() {
               Delivery estimates include packaging. Timings and rider pay are
               simulated.
             </p>
+            {count > 1 && <Preview />}
             <div className="timeline">
-              {route.timeline.map((t) => (
+              {route.timeline.map((t, i) => (
                 <div className="spread" key={t.name}>
-                  <strong>{t.name}</strong>
+                  <strong>
+                    {i + 1}. {t.name}
+                  </strong>
                   <small>
                     Pickup +{t.at}m · Arrival +{t.arrive}m
                   </small>
@@ -398,7 +478,7 @@ export function Cart() {
               <button
                 className="cta"
                 disabled={!!bill.error || busy}
-                onClick={() => checkout(payment)}
+                onClick={async () => finish(await checkout(payment))}
               >
                 <Check size={17} />
                 {busy ? "Checking…" : "Confirm demo payment"} ·{" "}

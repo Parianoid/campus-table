@@ -165,10 +165,10 @@ function Track({ order: o, kitchen }: { order: Order; kitchen: boolean }) {
         {new Date(o.time).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}{" "}
         IST · {gates[o.gate].name} · {o.payment}
       </p>
+      {o.revised && <p>{o.revised}</p>}
       {o.groups.map((g) => {
         const state = status(o, g, clock);
-        const end =
-          o.route.timeline.find((t) => t.name === g.name)!.arrive + g.delay;
+        const end = o.route.timeline.find((t) => t.name === g.name)!.arrive;
         const remaining = Math.ceil(end - (clock - o.time) / 60000);
         const mutate = (action: string) =>
           sync({ action, id: o.id, vendor: g.name });

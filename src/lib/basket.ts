@@ -164,6 +164,7 @@ export function quote(cart: Cart, first: boolean, now: number) {
 export const payments = ["UPI", "Card", "Cash"];
 type Bill = ReturnType<typeof quote>;
 export type Order = {
+  revised?: string;
   id: string;
   time: number;
   gate: number;
@@ -191,7 +192,7 @@ export function status(
   now: number,
 ) {
   if (group.status !== "Confirmed") return group.status;
-  const elapsed = (now - order.time) / 60000 - group.delay;
+  const elapsed = (now - order.time) / 60000;
   const timeline = order.route.timeline.find((t) => t.name === group.name)!;
   return elapsed >= timeline.arrive
     ? "Delivered"
@@ -202,4 +203,44 @@ export function status(
         : elapsed >= 1
           ? "Preparing"
           : "Confirmed";
+}
+
+// Replan uncollected stops after a merchant change. Lock the paid amounts,
+// preserve dispatched trips and keep cancelled lines on the receipt.
+export function replan(order: Order, now: number) {
+  const elapsed = Math.max(0, Math.ceil((now - order.time) / 60000));
+  const pending = order.groups.filter(
+    (g) =>
+      g.status === "Confirmed" &&
+      !["On the way", "Delivered"].includes(status(order, g, now)),
+  );
+  if (!pending.length) return;
+  const options = routes(
+    pending.map((g) => {
+      const source = restaurants.find((r) => r.name === g.name) ?? marketStop;
+      return {
+        name: g.name,
+        lat: source.lat,
+        lng: source.lng,
+        prep: Math.max(elapsed, g.prep + g.delay),
+        load: g.lines.reduce((n, l) => n + l.qty, 0),
+        cold: g.lines.some((l) => l.cold),
+      };
+    }),
+    order.gate,
+  );
+  const preferred = options.find((o) => o.mode === order.route.mode);
+  const chosen = preferred && !preferred.reason ? preferred : options[0];
+  const retained = order.route.timeline.filter(
+    (t) => !pending.some((p) => p.name === t.name),
+  );
+  order.route = {
+    ...chosen,
+    fee: order.route.fee,
+    timeline: [...retained, ...chosen.timeline],
+  };
+  order.revised =
+    "Updated pickup plan · " +
+    chosen.sequence.join(" → ") +
+    (preferred?.reason ? " · " + preferred.reason : "");
 }

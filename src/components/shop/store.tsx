@@ -150,7 +150,9 @@ function useStore() {
       change({ ...blank, gate: cart.gate });
       router.push("/orders");
       notify("Order confirmed");
+      return true;
     }
+    return false;
   }
   return {
     cart,

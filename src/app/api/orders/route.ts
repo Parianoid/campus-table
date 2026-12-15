@@ -3,6 +3,7 @@ import { transact } from "@/lib/db";
 import {
   payments,
   quote,
+  replan,
   status,
   type History,
   type Order,
@@ -147,8 +148,11 @@ export async function POST(request: Request) {
         if (group.status !== "Confirmed") return state;
         if (["On the way", "Delivered"].includes(status(order, group, now)))
           throw new Invalid("Already dispatched");
-        if (action === "delay") group.delay = 15;
-        else group.status = action === "cancel" ? "Cancelled" : "Rejected";
+        if (action === "delay") {
+          if (group.delay) return state;
+          group.delay = 15;
+        } else group.status = action === "cancel" ? "Cancelled" : "Rejected";
+        replan(order, now);
       }
       return state;
     });
