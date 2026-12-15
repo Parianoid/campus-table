@@ -39,7 +39,8 @@ export type Action =
       benefit: string;
       payment: string;
     }
-  | { kind: "cancel" | "accept" | "delay"; id: string }
+  | { kind: "cancel"; id: string }
+  | { kind: "accept" | "delay"; id: string }
   | { kind: "reschedule"; id: string; slot: number }
   | { kind: "ready"; items: { id: string; index: number }[] }
   | { kind: "collect"; id: string; code: string };

@@ -18,7 +18,14 @@ async function handle(request: NextRequest) {
   const owner = digest(device).toString("hex");
   const pin = process.env.PICKUP_KITCHEN_PIN;
   const kitchen = request.nextUrl.searchParams.get("view") === "kitchen";
-  const credential = pin ? createHmac("sha256", pin).update(owner).digest("hex") : "";
+  const credential = (expires: number) =>
+    expires +
+    "." +
+    createHmac("sha256", pin ?? "")
+      .update(owner + ":" + expires)
+      .digest("hex");
+  const token = request.cookies.get("pickup-kitchen")?.value ?? "";
+  const expiration = Number(token.split(".")[0]);
   const cookieOptions = {
     httpOnly: true,
     sameSite: "lax" as const,
@@ -27,8 +34,8 @@ async function handle(request: NextRequest) {
   };
 
   try {
-    let command;
-    let staff = !!(kitchen && pin && same(request.cookies.get("pickup-kitchen")?.value ?? "", credential));
+    let command: Parameters<typeof update>[5];
+    let staff = !!(kitchen && pin && expiration > Date.now() && same(token, credential(expiration)));
     let setAccess = false;
     if (request.method === "POST") {
       if (device !== existing) return error("Refresh to restore your pickup session.", 401);
@@ -44,7 +51,21 @@ async function handle(request: NextRequest) {
       if (raw.length > 16000) return error("Order too large.", 413);
       const body = JSON.parse(raw);
       if (kitchen && pin && typeof body?.pin === "string") {
-        if (body.pin && !same(body.pin, pin)) return error("Incorrect kitchen PIN.", 403);
+        if (body.pin) {
+          const correct = same(body.pin, pin);
+          const allowed = await transact("kitchen:attempts:" + owner, { count: 0, reset: 0 }, (state) => {
+            const now = Date.now();
+            if (state.reset < now) {
+              state.reset = now + 300_000;
+              state.count = 0;
+            }
+            if (state.count >= 5) return false;
+            state.count = correct ? 0 : state.count + 1;
+            return true;
+          });
+          if (!allowed) return error("Too many attempts. Try again in five minutes.", 429);
+          if (!correct) return error("Incorrect kitchen PIN.", 403);
+        }
         staff = !!body.pin;
         setAccess = true;
       } else {
@@ -59,7 +80,7 @@ async function handle(request: NextRequest) {
     if (!existing || device !== existing)
       response.cookies.set("pickup-device", device, { ...cookieOptions, maxAge: 365 * 86400 });
     if (setAccess)
-      response.cookies.set("pickup-kitchen", staff ? credential : "", {
+      response.cookies.set("pickup-kitchen", staff ? credential(Date.now() + 3_600_000) : "", {
         ...cookieOptions,
         maxAge: staff ? 3600 : 0,
       });
