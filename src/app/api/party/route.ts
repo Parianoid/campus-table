@@ -32,7 +32,12 @@ async function handle(request: NextRequest) {
     const cookie = "ct-party-" + id;
     const legacy = request.headers.get("authorization") ?? "";
     const current = request.cookies.get(cookie)?.value;
-    const { data, session } = await partyRequest(id, current ?? legacy, fields);
+    const { data, session } = await partyRequest(
+      id,
+      current ?? legacy,
+      fields,
+      request.headers.get("x-party-background") !== "1",
+    );
     const response = NextResponse.json(data, { headers });
     const token = session ?? (!current && legacy && "party" in data ? legacy : undefined);
     if (token !== undefined)

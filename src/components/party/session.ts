@@ -26,6 +26,7 @@ async function send(id: string, fields?: Record<string, unknown>): Promise<RoomR
   } catch {}
   if (legacy?.[id]) headers.set("authorization", legacy[id]);
   if (fields) headers.set("content-type", "application/json");
+  if (document.hidden) headers.set("x-party-background", "1");
   const response = await fetch("/api/party?id=" + encodeURIComponent(id), {
     method: fields ? "POST" : "GET",
     cache: "no-store",
@@ -117,8 +118,12 @@ export function useParty(invite?: string) {
     if (closed) return;
     let stopped = false;
     let polling = false;
+    let backgroundTick = 0;
     async function poll() {
-      if (!id || document.hidden || working.current || polling) return;
+      if (!id || working.current || polling) return;
+      // Load a background invite immediately. Subsequent checks run at a
+      // lower cadence without marking a hidden participant as present.
+      if (document.hidden && backgroundTick++ % 3 !== 0) return;
       polling = true;
       const version = serial.current;
       try {

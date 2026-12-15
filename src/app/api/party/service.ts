@@ -212,7 +212,7 @@ function edit(party: Party, member: Member, fields: Fields) {
 }
 
 type Reply = { data: RoomResult; session?: string };
-export function partyRequest(id: string, session: string, fields?: Fields): Promise<Reply> {
+export function partyRequest(id: string, session: string, fields?: Fields, active = true): Promise<Reply> {
   return transact<Room, Reply>("party:" + checkId(id), { tokens: {}, applied: {} }, (room) => {
     const now = Date.now();
     const action = fields?.action;
@@ -243,7 +243,7 @@ export function partyRequest(id: string, session: string, fields?: Fields): Prom
     const closed = Boolean(party.receipt) || party.deadline <= now;
     if (!fields) {
       if (!existing) return { data: { invite: { vendor: party.vendor, closed, gate: party.gate ?? 0 } } };
-      if (!closed && now - existing.seen > 12_000) existing.seen = now;
+      if (active && !closed && now - existing.seen > 12_000) existing.seen = now;
       return { data: { party, member: existing.id, now } };
     }
     if (creating || joining) {
