@@ -1,0 +1,26 @@
+# Instamart product sources
+
+Checked December 2026. Prices, offers, supply, sponsored placements and delivery estimates are competition fixtures. For fresh fruit the nutrition basis is the edible portion in the [FDA fruit table](https://www.fda.gov/media/77402/download), not the whole order. Pantry and bakery lines use illustrative recipes and [food photographs](food-photography.md). No verified package panel is available for those items.
+
+## Product labels
+
+Photographs and data from [Open Food Facts contributors](https://world.openfoodfacts.org/terms-of-use) are subject to [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) for images and [ODbL](https://opendatacommons.org/licenses/odbl/1-0/) for database content. Photographs were resized and converted to WebP, retaining their license. Product trademarks and packaging belong to the respective rights holders. Values are transcribed from a photographed package, where legible, rather than extrapolated to other formulations or sizes.
+
+- [star](https://world.openfoodfacts.org/product/7622202318078) — [front](https://images.openfoodfacts.org/images/products/762/220/231/8078/front_en.14.full.jpg) by smoothie-app, [nutrition](https://images.openfoodfacts.org/images/products/762/220/231/8078/nutrition_en.17.full.jpg) by nizilshah, [ingredients](https://images.openfoodfacts.org/images/products/762/220/231/8078/ingredients_en.19.full.jpg) by nizilshah.
+- [chocolate](https://world.openfoodfacts.org/product/7622202237942) — [front](https://images.openfoodfacts.org/images/products/762/220/223/7942/front_en.16.full.jpg) by smoothie-app, [nutrition](https://images.openfoodfacts.org/images/products/762/220/223/7942/nutrition_en.13.full.jpg) by srilekha99, [ingredients](https://images.openfoodfacts.org/images/products/762/220/223/7942/ingredients_en.8.full.jpg) by sagittarianguy.
+- [lassi](https://world.openfoodfacts.org/product/8901262152945) — [front](https://images.openfoodfacts.org/images/products/890/126/215/2945/front_en.3.full.jpg) by sarang2005, [ingredients](https://images.openfoodfacts.org/images/products/890/126/215/2945/ingredients_en.6.full.jpg) by sarang2005.
+- [curd](https://world.openfoodfacts.org/product/8901262202169) — [front](https://images.openfoodfacts.org/images/products/890/126/220/2169/front_en.3.full.jpg) by maddoxschmidlkofer, [nutrition](https://images.openfoodfacts.org/images/products/890/126/220/2169/nutrition_en.6.full.jpg) by maddoxschmidlkofer, [ingredients](https://images.openfoodfacts.org/images/products/890/126/220/2169/ingredients_en.5.full.jpg) by maddoxschmidlkofer.
+- [buttercookies](https://world.openfoodfacts.org/product/8901063092686) — [front](https://images.openfoodfacts.org/images/products/890/106/309/2686/front_en.3.full.jpg) by krishanti, [nutrition](https://images.openfoodfacts.org/images/products/890/106/309/2686/nutrition_en.17.full.jpg) by samanalysis, [ingredients](https://images.openfoodfacts.org/images/products/890/106/309/2686/ingredients_en.20.full.jpg) by halal-food.
+- [cookies](https://world.openfoodfacts.org/product/8901063139329) — [front](https://images.openfoodfacts.org/images/products/890/106/313/9329/front_en.14.full.jpg) by foodless, [nutrition](https://images.openfoodfacts.org/images/products/890/106/313/9329/nutrition_en.9.full.jpg) by bhavish, [ingredients](https://images.openfoodfacts.org/images/products/890/106/313/9329/ingredients_en.4.full.jpg) by openfoodfacts-contributors.
+- [noodles](https://world.openfoodfacts.org/product/8901058023787) — [front](https://images.openfoodfacts.org/images/products/890/105/802/3787/front_en.6.full.jpg) by smoothie-app, [nutrition](https://images.openfoodfacts.org/images/products/890/105/802/3787/nutrition_en.10.full.jpg) by smoothie-app, [ingredients](https://images.openfoodfacts.org/images/products/890/105/802/3787/ingredients_en.8.full.jpg) by smoothie-app.
+- [maggi](https://world.openfoodfacts.org/product/8901058851298) — [front](https://images.openfoodfacts.org/images/products/890/105/885/1298/front_en.31.full.jpg) by openfoodfacts-contributors, [nutrition](https://images.openfoodfacts.org/images/products/890/105/885/1298/nutrition_en.20.full.jpg) by openfoodfacts-contributors, [ingredients](https://images.openfoodfacts.org/images/products/890/105/885/1298/ingredients_en.10.full.jpg) by kiliweb.
+- [milk](https://world.openfoodfacts.org/product/8901262153577) — [front](https://images.openfoodfacts.org/images/products/890/126/215/3577/front_en.5.full.jpg) by macrofactor, [nutrition](https://images.openfoodfacts.org/images/products/890/126/215/3577/nutrition_en.7.full.jpg) by macrofactor.
+
+## Manufacturer resources
+
+Pack shots and drink information from Coca-Cola India, resized for product identification in the demo. These assets remain the property of their respective owners and are excluded from the software license.
+
+- [coke.webp](https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/brands/coca-cola/Coke_234x700.png)
+- [soda.webp](https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/brands/sprite/sprite-750ml-fizz-v1.jpg)
+- [thums.webp](https://www.coca-cola.com/content/dam/onexp/in/en/brands/thums-up/products-thums-up/tu-750ml-new-label-r2-copy.png)
+- [water.webp](https://www.coca-cola.com/content/dam/onexp/in/en/home-page-test-img/brands/kinley/Kinley-Soda-234x700.jpg)
