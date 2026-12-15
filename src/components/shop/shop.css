@@ -348,9 +348,16 @@
     margin-top: 6px;
     min-height: 38px;
   }
-  .shop .hero p,
-  .hero .new {
+  .shop .hero p {
     display: none;
+  }
+  .hero .new {
+    font-size: 10px;
+    gap: 5px;
+    top: auto;
+    bottom: 6px;
+    right: 6px;
+    padding: 6px 10px;
   }
   .find form {
     min-height: 48px;

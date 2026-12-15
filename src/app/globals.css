@@ -198,6 +198,7 @@ main.frame {
 }
 .top nav a {
   gap: 5px;
+  white-space: nowrap;
 }
 .top nav a[aria-current],
 .bottom a[aria-current],
@@ -458,6 +459,7 @@ footer svg {
   text-align: center;
 }
 .toast {
+  pointer-events: none;
   position: fixed;
   bottom: 110px;
   left: 50%;

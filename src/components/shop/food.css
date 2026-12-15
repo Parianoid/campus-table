@@ -145,16 +145,18 @@
   z-index: 10;
   gap: 8px;
 }
+.stickyCats .rail {
+  padding: 0;
+  gap: 8px;
+}
 .stickyCats a[aria-current="true"],
 .menuJump {
   background: var(--ink);
   color: white;
 }
 .menuJump {
-  position: fixed;
-  right: 4vw;
-  bottom: 36px;
-  z-index: 31;
+  flex: none;
+  box-shadow: 0 3px 8px #1112;
   padding: 12px 17px;
   border-radius: 26px;
   font-weight: 750;
@@ -162,9 +164,6 @@
 @media (max-width: 940px) {
   .stickyCats {
     top: 68px;
-  }
-  .menuJump {
-    bottom: 142px;
   }
   .dishGrid {
     grid-template-columns: 1fr;

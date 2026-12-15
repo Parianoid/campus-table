@@ -108,10 +108,14 @@ export function Home() {
   const { history, clock } = useShop();
   const hour = ist(clock).getUTCHours();
   const [promo, reveal] = useState(false);
+  const [intro, openIntro] = useState(false);
   const [banner, dismiss] = useState(true);
   useEffect(() => {
     const t = setTimeout(() => {
-      if (!localStorage.getItem("ct-welcome4")) reveal(true);
+      if (!localStorage.getItem("ct-welcome4")) {
+        reveal(true);
+        localStorage.setItem("ct-welcome4", "1");
+      }
       if (Number(localStorage.getItem("ct-dismiss")) > Date.now())
         dismiss(false);
     }, 800);
@@ -153,25 +157,51 @@ export function Home() {
             One arrival.
           </h1>
           <p>
-            Mix your favourites from across campus and choose when they arrive
-            together.
+            Add food and groceries from different shops. Choose a shared
+            delivery window at checkout.
           </p>
           <Link className="cta light" href="/food">
             Build your order <ArrowRight size={18} />
           </Link>
         </div>
         {promo && (
-          <button
-            className="new"
-            onClick={() => {
-              localStorage.setItem("ct-welcome4", "1");
-              reveal(false);
-            }}
-          >
-            New · Try it today <X size={15} />
-          </button>
+          <aside className="new row">
+            <button onClick={() => openIntro(true)}>New · How it works</button>
+            <button
+              aria-label="Dismiss announcement"
+              onClick={() => reveal(false)}
+            >
+              <X size={15} />
+            </button>
+          </aside>
         )}
       </section>
+      {intro && (
+        <Sheet
+          title="One cart across campus"
+          close={() => {
+            openIntro(false);
+            reveal(false);
+          }}
+        >
+          <p>
+            Add a dish, switch restaurants and add another. Groceries can join
+            the same cart. Each shop keeps its own bill and coupon.
+          </p>
+          <p>
+            Choose independent deliveries, a shared arrival window or one rider
+            when the route fits. Arrival times are estimates.
+          </p>
+          <h3>First order · ₹70 off</h3>
+          <p>
+            Choose WELCOME on one merchant subtotal of ₹299 or more by {expiry}.
+            Replaces item discounts.
+          </p>
+          <Link className="cta" href="/food">
+            Choose a restaurant
+          </Link>
+        </Sheet>
+      )}
       <div className="quick">
         {shortcuts.map(([url, label, Icon]) => (
           <Link href={url} key={label}>

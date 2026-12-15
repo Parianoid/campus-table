@@ -190,7 +190,13 @@ function Cover({ r }: { r: Restaurant }) {
     </section>
   );
 }
-function Categories({ names }: { names: string[] }) {
+function Categories({
+  names,
+  browse,
+}: {
+  names: string[];
+  browse: () => void;
+}) {
   const [active, mark] = useState("");
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -205,20 +211,25 @@ function Categories({ names }: { names: string[] }) {
     return () => observer.disconnect();
   }, [names]);
   return (
-    <div className="rail stickyCats">
-      {names.map((n, i) => (
-        <a
-          key={n}
-          className="chip"
-          aria-current={active === "cat" + i ? "true" : undefined}
-          href={"#cat" + i}
-          onClick={() =>
-            document.getElementById("cat" + i)?.setAttribute("open", "")
-          }
-        >
-          {n}
-        </a>
-      ))}
+    <div className="stickyCats row">
+      <button className="menuJump" onClick={browse}>
+        <List size={16} /> Browse menu
+      </button>
+      <div className="rail">
+        {names.map((n, i) => (
+          <a
+            key={n}
+            className="chip"
+            aria-current={active === "cat" + i ? "true" : undefined}
+            href={"#cat" + i}
+            onClick={() =>
+              document.getElementById("cat" + i)?.setAttribute("open", "")
+            }
+          >
+            {n}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
@@ -361,7 +372,9 @@ export function Food({ slug, q }: { slug?: string; q: string }) {
           </button>
         </Empty>
       )}
-      {r && !f.sort && <Categories names={names} />}
+      {r && !f.sort && !!names.length && (
+        <Categories names={names} browse={() => show("Browse menu")} />
+      )}
       {!!results.length &&
         groups.map((name, i) => (
           <details open className="menuGroup" key={name} id={"cat" + i}>
@@ -378,11 +391,6 @@ export function Food({ slug, q }: { slug?: string; q: string }) {
             </div>
           </details>
         ))}
-      {r && !f.sort && !!results.length && (
-        <button className="menuJump" onClick={() => show("Browse menu")}>
-          <List size={16} /> Browse menu
-        </button>
-      )}
       {sheet && (
         <Sheet title={sheet} close={() => show("")}>
           {sheet === "Filters" ? (
