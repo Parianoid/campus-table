@@ -80,7 +80,7 @@ test("separate participants, stale edits, concurrent checkout, durable named pac
   await a.call(create);
   await a.call(create);
   assert.equal(a.party.members.length, 1);
-  assert.deepEqual(await guest.call(), { invite: { vendor, closed: false } });
+  assert.deepEqual(await guest.call(), { invite: { vendor, closed: false, gate: 0 } });
   await Promise.all([b.call({ action: "join", name: "Dev" }), c.call({ action: "join", name: "Riya" })]);
   await guest.call(regular, 403);
   await b.call({ action: "kick", member: c.member }, 403);
@@ -160,5 +160,23 @@ test("combined grocery order, multiple restaurants, leaving and revocation", asy
   await a.call({ action: "ready", ready: true });
   await a.call({ action: "checkout" });
   assert.equal(a.party.receipt?.mode, "Arrive together");
-  assert.equal(a.party.receipt?.stops.length, 3);
+  assert.equal(a.party.receipt?.stops.length, 4);
+});
+
+test("a lapsed deadline pauses ordering and only the host can reopen it", async (t) => {
+  const id = randomUUID(),
+    a = new Browser(id),
+    b = new Browser(id);
+  await a.call({ action: "create", vendor, duration: 10, name: "Asha", gate: 1 });
+  await b.call({ action: "join", name: "Dev" });
+  t.mock.method(Date, "now", () => a.party.deadline + 1);
+  await b.call(regular, 409);
+  await b.call({ action: "extend", duration: 30 }, 403);
+  const expired = a.party.deadline;
+  t.mock.restoreAll();
+  t.mock.method(Date, "now", () => expired + 1);
+  await a.call({ action: "extend", duration: 30 });
+  await b.call(regular);
+  assert.equal(b.party.gate, 1);
+  assert.equal(b.party.lines.length, 1);
 });

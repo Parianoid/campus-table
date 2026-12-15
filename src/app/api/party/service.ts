@@ -3,6 +3,8 @@ import { restaurants, dishes } from "@/lib/campus";
 import { transact } from "@/lib/db";
 import { extras, options } from "@/lib/options";
 import { products } from "@/lib/products";
+import { open } from "@/lib/basket";
+import { gates } from "@/lib/routing";
 import {
   batchesFor,
   diets,
@@ -69,6 +71,8 @@ function addMember(room: Room, party: Party, name: unknown, key: string, now: nu
 function validateStock(party: Party) {
   const counts = new Map<string, number>();
   for (const line of party.lines) {
+    const vendor = restaurants.find((r) => r.name === partyDish(line.dish).vendor);
+    if (!vendor || !open(vendor, Date.now())) fail("A restaurant has closed. Remove its items to continue.");
     const count = (counts.get(line.dish) ?? 0) + line.quantity;
     if (count > partyDish(line.dish).stock || partyDish(line.dish).components?.some((c) => c.stock < count))
       fail("There aren’t enough portions left. Reduce the quantity.");
@@ -93,7 +97,7 @@ function checkout(party: Party) {
     fees: bill.fees,
     packs: packsFor(party),
     batches: batchesFor(party),
-    stops: bill.route.sequence,
+    stops: [...bill.route.sequence, gates[party.gate ?? 0].name],
     eta: bill.route.minutes,
     payout: bill.route.payout,
     mode: bill.route.mode,
@@ -218,9 +222,13 @@ export function partyRequest(id: string, session: string, fields?: Fields): Prom
     if (creating && !room.party) {
       const vendor =
         restaurants.find((item) => item.name === fields?.vendor)?.name ?? fail("Choose a restaurant.");
+      const gate = fields?.gate ?? 0;
+      if (typeof gate !== "number" || !Number.isInteger(gate) || !gates[gate])
+        fail("Choose a campus address.");
       room.party = {
         id,
         vendor,
+        gate,
         host: "",
         members: [],
         lines: [],
@@ -234,7 +242,7 @@ export function partyRequest(id: string, session: string, fields?: Fields): Prom
     const existing = party.members.find((member) => room.tokens[member.id] === digest(session));
     const closed = Boolean(party.receipt) || party.deadline <= now;
     if (!fields) {
-      if (!existing) return { data: { invite: { vendor: party.vendor, closed } } };
+      if (!existing) return { data: { invite: { vendor: party.vendor, closed, gate: party.gate ?? 0 } } };
       if (!closed && now - existing.seen > 12_000) existing.seen = now;
       return { data: { party, member: existing.id, now } };
     }

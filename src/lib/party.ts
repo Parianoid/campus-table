@@ -32,6 +32,7 @@ export type Party = {
   lines: Line[];
   grocery: Basket;
   mode: number;
+  gate?: number;
   receipt?: Receipt;
   revision: number;
   deadline: number;
@@ -53,7 +54,7 @@ export type Receipt = {
 };
 export type RoomResult =
   | { party: Party; member: string; now: number }
-  | { invite: { vendor: string; closed: boolean } }
+  | { invite: { vendor: string; closed: boolean; gate: number } }
   | { left: true };
 
 export function groceryItems(basket: Basket) {
@@ -103,7 +104,7 @@ export function partyBill(party: Party) {
     ];
   });
   if (grocery) stops.push({ ...marketStop, load: market.reduce((s, item) => s + item.quantity, 0) });
-  const options = !stops.length ? [] : routes(stops);
+  const options = !stops.length ? [] : routes(stops, party.gate);
   const route = options[party.mode];
   const fees = route?.fee ?? 0;
   // Split the fee in proportion to each person's basket. Rounding cumulative
