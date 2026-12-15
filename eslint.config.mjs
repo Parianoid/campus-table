@@ -8,7 +8,12 @@ const eslintConfig = defineConfig([
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
-    "temp/**", "test-results/**", "playwright-report/**", ".vercel/**", ".campus-parties/**", ".next/**",
+    "temp/**",
+    "test-results/**",
+    "playwright-report/**",
+    ".vercel/**",
+    ".campus-parties/**",
+    ".next/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
@@ -16,4 +21,3 @@ const eslintConfig = defineConfig([
 ]);
 
 export default eslintConfig;
-
