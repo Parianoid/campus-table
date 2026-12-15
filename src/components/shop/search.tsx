@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, History } from "lucide-react";
@@ -6,7 +5,7 @@ import { dishes, restaurants } from "@/lib/campus";
 import { products } from "@/lib/products";
 const hints = [
   "Search for momos",
-  "Search for your favourite restaurant",
+  "Find a restaurant",
   "Search for Jain pav bhaji",
   "Find meals under ₹150",
   "Search for biryani",
@@ -20,7 +19,8 @@ export function SearchBox({
   set?: (s: string) => void;
   menu?: boolean;
 }) {
-  const [q, update] = useState(text);
+  const [local, update] = useState(text);
+  const q = set ? text : local;
   const [focus, show] = useState(false);
   const [recent, save] = useState<string[]>([]);
   const [hint, rotate] = useState(0);
