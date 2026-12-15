@@ -28,6 +28,7 @@ import { ist, campaigns, expiry } from "@/lib/coupons";
 import { useShop } from "./store";
 import { SearchBox } from "./search";
 import { Sheet } from "./ui";
+import { PickupSummary } from "./pickup-summary";
 export function RestaurantCard({ r }: { r: Restaurant }) {
   const { clock } = useShop();
   const deal = dishes.find((d) => d.vendor === r.name && d.offer);
@@ -63,7 +64,15 @@ export function RestaurantCard({ r }: { r: Restaurant }) {
   );
 }
 export function Shelf({ title, items }: { title: string; items: Dish[] }) {
-  const { edit } = useShop();
+  const { edit, clock } = useShop();
+  items = items.filter(
+    (d) =>
+      d.stock > 0 &&
+      open(
+        restaurants.find((r) => r.name === d.vendor)!,
+        clock,
+      ),
+  );
   return (
     !!items.length && (
       <section>
@@ -133,6 +142,7 @@ export function Home() {
   return (
     <div className="shop home">
       <SearchBox />
+      <PickupSummary home />
       {active && (
         <Link href="/orders" className="spread panel">
           <b>Track order #{active.id.slice(0, 6)}</b>

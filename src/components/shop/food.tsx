@@ -238,7 +238,9 @@ export function Food({ slug, q }: { slug?: string; q: string }) {
   const { history, clock, compare, edit, pin } = useShop();
   const [sheet, show] = useState("");
   const [f, set] = useState<Filters>(
-    () => window.history.state?.foodFilters ?? { ...allFilters, q },
+    () =>
+      (window.history.state?.foodPath === window.location.pathname &&
+        window.history.state?.foodFilters) || { ...allFilters, q },
   );
   const first = !history.orders.length;
   const results = useMemo(
@@ -267,7 +269,11 @@ export function Food({ slug, q }: { slug?: string; q: string }) {
     const value = { ...f, ...patch };
     set(value);
     window.history.replaceState(
-      { ...window.history.state, foodFilters: value },
+      {
+        ...window.history.state,
+        foodPath: window.location.pathname,
+        foodFilters: value,
+      },
       "",
     );
   }

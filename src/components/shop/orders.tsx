@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { PickupSummary } from "./pickup-summary";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -282,6 +283,7 @@ export function Orders({ kitchen = false }: { kitchen?: boolean }) {
           </div>
         </>
       )}
+      {!kitchen && <PickupSummary/>}
       {offline && (
         <button className="chip" onClick={() => sync()}>
           History unavailable · Retry

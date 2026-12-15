@@ -19,6 +19,7 @@ export function Customize({ dish: d, index }: { dish: Dish; index?: number }) {
   return (
     <Sheet title={d.name} close={() => edit(null)}>
       <Image
+        loading="eager"
         className="wide"
         src={photo(d.image)}
         width={550}

@@ -35,6 +35,10 @@ function useStore() {
   const key = useRef("");
   const [compare, pin] = useState<string[]>([]);
   function change(next: Cart) {
+    if (next.lines.length > 60) {
+      notify("A basket holds up to 60 different items.");
+      return;
+    }
     const reset = next.lines !== cart.lines;
     if (reset)
       next = {
@@ -138,6 +142,7 @@ function useStore() {
   const bill = quote(cart, !history.orders.length, clock);
   async function checkout(payment: string) {
     key.current ||= crypto.randomUUID();
+    const submitted = key.current;
     if (
       await sync({
         id: key.current,
@@ -147,7 +152,7 @@ function useStore() {
         payment,
       })
     ) {
-      change({ ...blank, gate: cart.gate });
+      if (key.current === submitted) change({ ...blank, gate: cart.gate });
       router.push("/orders");
       notify("Order confirmed");
       return true;
