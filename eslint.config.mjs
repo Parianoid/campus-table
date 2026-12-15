@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     "temp/**",
+    "tmp/**",
     "test-results/**",
     "playwright-report/**",
     ".vercel/**",

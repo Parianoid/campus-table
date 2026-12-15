@@ -7,9 +7,22 @@ import { useSearchParams } from "next/navigation";
 import { Market } from "../market";
 import { useShop } from "./store";
 import { Food } from "./food";
+import { Cart } from "./cart";
+import { Orders, Events } from "./orders";
 export function Shop({ section, id }: { section: string; id?: string }) {
   const params = useSearchParams();
   const { grocery, quantity, history } = useShop();
+  if (section === "cart") return <Cart />;
+  if (section === "orders") return <Orders />;
+  if (section === "events") return <Events />;
+  if (section === "kitchen")
+    return (
+      <div className="shop">
+        <PickupView screen="kitchen" />
+        <Events kitchen />
+        <Orders kitchen />
+      </div>
+    );
   if (section === "food" || section === "restaurant")
     return (
       <Food
@@ -36,7 +49,7 @@ export function Shop({ section, id }: { section: string; id?: string }) {
         restaurant={params.get("restaurant") ?? undefined}
       />
     );
-  if (section === "pickup" || section === "passes" || section === "kitchen")
+  if (section === "pickup" || section === "passes")
     return <PickupView screen={section} />;
   if (section === "offers") return <Offers />;
   return <Home />;
