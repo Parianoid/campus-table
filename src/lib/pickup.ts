@@ -63,9 +63,9 @@ export type Dish = {
 const regular = ["Regular veg"];
 const onion = [...regular, "No onion or garlic"];
 const jain = [...onion, "Jain"];
-const spice = ["Mild", "Spicy"];
-const butter = ["Less butter", "Extra butter"];
-const sugar = ["Less sugar", "No sugar"];
+const spice = ["Medium", "Mild", "Spicy"];
+const butter = ["Standard butter", "Less butter", "Extra butter"];
+const sugar = ["Standard sugar", "Less sugar", "No sugar"];
 function dish(
   id: string,
   name: string,
