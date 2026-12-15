@@ -1,0 +1,387 @@
+.find {
+  position: relative;
+  z-index: 12;
+}
+.find form {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 17px;
+  border: 1px solid #e6e6ec;
+  background: #f7f7f9;
+  padding: 6px 7px 6px 20px;
+  min-height: 56px;
+}
+.find form:focus-within {
+  box-shadow: 0 0 0 3px #ff520023;
+  background: white;
+  border-color: var(--orange);
+}
+.find form > svg {
+  color: var(--action);
+}
+.shop .find form input[type="search"] {
+  border: none;
+  background: transparent;
+  padding: 8px 0;
+  outline: none;
+}
+.find input::-webkit-search-cancel-button {
+  display: none;
+}
+.hint {
+  position: absolute;
+  left: 55px;
+  right: 104px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 16px;
+  pointer-events: none;
+  animation: rise 0.4s;
+}
+.find form .cta {
+  padding: 11px 24px;
+}
+.suggest {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  box-shadow: 0 14px 25px #0002;
+  padding: 12px;
+  background: white;
+  border-radius: 16px;
+}
+.suggest button {
+  display: block;
+  padding: 12px;
+  width: 100%;
+  text-align: left;
+  border-radius: 10px;
+}
+.suggest svg {
+  margin-right: 10px;
+  color: var(--muted);
+}
+.suggest button:hover {
+  background: var(--soft);
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 28px;
+  color: white;
+  background: #e54300;
+}
+.hero img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 59%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 24%);
+  z-index: -1;
+}
+.hero > div {
+  padding: clamp(26px, 3vw, 45px) 4.4%;
+  background: linear-gradient(100deg, #c33400, transparent 58%);
+}
+.hero span {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 720;
+}
+.hero h1 {
+  font-size: clamp(38px, 4.5vw, 66px);
+  letter-spacing: -0.062em;
+  line-height: 1;
+  margin: 16px 0 13px;
+  font-weight: 900;
+}
+.shop .hero p {
+  color: white;
+  font-weight: 540;
+  font-size: 16px;
+  max-width: min(360px, 46%);
+}
+.hero .cta {
+  width: fit-content;
+  margin-top: 23px;
+  border-radius: 40px;
+}
+.new {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  background: #23150fe6;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 30px;
+  animation: rise 0.3s;
+  font-weight: 700;
+}
+.quick {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+}
+.quick a {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 740;
+  font-size: clamp(13px, 1.16vw, 16px);
+}
+.quick span {
+  background: var(--peach);
+  color: var(--action);
+  border-radius: 16px;
+  padding: 12px;
+}
+.quick a:first-child span,
+.quick a:nth-child(3) span {
+  background: #f0eaff;
+  color: var(--purple);
+}
+.quick a:nth-child(even) span {
+  background: #fff1d8;
+  color: #944400;
+}
+.rail {
+  display: flex;
+  gap: 18px;
+  overflow: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #e8e8ed transparent;
+  padding: 17px 0 10px;
+}
+.rail > * {
+  scroll-snap-align: start;
+  flex: none;
+}
+.cravings {
+  justify-content: space-between;
+  gap: 16px;
+}
+.cravings a {
+  text-align: center;
+  font-weight: 720;
+}
+.cravings img {
+  display: block;
+  width: clamp(86px, 9.3vw, 116px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0 auto 9px;
+}
+.action {
+  font-weight: 750;
+}
+.deal,
+.voucher {
+  background: linear-gradient(110deg, #fff2e5, #ffeadf);
+  color: #972f00;
+  padding: 20px;
+  border-radius: 18px;
+}
+.deal svg {
+  margin-inline: 4px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 18px;
+}
+.voucher {
+  text-align: left;
+  align-items: flex-start;
+  padding: 25px;
+  animation: rise 0.3s;
+}
+.voucher:nth-child(3n + 1) {
+  color: #48269e;
+  background: #f1ebff;
+}
+.voucher strong {
+  margin-top: auto;
+  border: 1px dashed currentColor;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.vendor,
+.tile {
+  text-align: left;
+  display: block;
+}
+.rail .vendor {
+  width: clamp(238px, 23vw, 281px);
+}
+.vendor > div:first-child {
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 11px;
+}
+.vendor img,
+.tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.58;
+}
+.vendor > div:first-child b {
+  position: absolute;
+  inset: auto 0 0;
+  color: white;
+  padding: 36px 14px 12px;
+  background: linear-gradient(transparent, #15121ad9);
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--green);
+  color: white;
+  border-radius: 7px;
+  font-weight: 730;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+.vendor p,
+.tile p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+.vendor small {
+  font-weight: 650;
+}
+.tile {
+  width: clamp(167px, 18vw, 220px);
+  align-self: flex-start;
+}
+.tile img {
+  border-radius: 18px;
+  aspect-ratio: 1.3;
+  margin-bottom: 10px;
+}
+.tile strong {
+  font-size: 16px;
+}
+.quick span,
+.cravings img,
+.vendor img,
+.tile img {
+  transition: transform 0.3s;
+}
+@media (hover: hover) {
+  .quick a:hover span,
+  .cravings a:hover img,
+  .tile:hover img {
+    transform: translateY(-4px);
+  }
+  .vendor:hover img {
+    transform: scale(1.055);
+  }
+}
+@media (max-width: 1000px) {
+  .quick a {
+    flex-direction: column;
+    text-align: center;
+  }
+  .quick {
+    gap: 10px;
+  }
+  .hero h1 {
+    font-size: 4.8vw;
+  }
+}
+@media (max-width: 660px) {
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px 5px;
+  }
+  .quick a {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .hero {
+    border-radius: 20px;
+  }
+  .hero > div {
+    padding: 22px 16px;
+    background: linear-gradient(
+      90deg,
+      #c53500 4%,
+      #cf3900e6 32%,
+      transparent 75%
+    );
+  }
+  .hero img {
+    width: 55%;
+    object-position: 58%;
+  }
+  .hero h1 {
+    font-size: clamp(24px, 6.6vw, 39px);
+    line-height: 1.05;
+    margin: 12px 0;
+  }
+  .hero span {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .hero span svg {
+    width: 15px;
+  }
+  .hero .cta {
+    font-size: 12px;
+    padding: 10px 14px;
+    margin-top: 6px;
+    min-height: 38px;
+  }
+  .shop .hero p,
+  .hero .new {
+    display: none;
+  }
+  .find form {
+    min-height: 48px;
+    padding-left: 12px;
+    gap: 8px;
+  }
+  .find form .cta {
+    padding: 8px 13px;
+    min-height: 38px;
+    font-size: 13px;
+  }
+  .hint {
+    left: 43px;
+    right: 82px;
+    font-size: 14px;
+  }
+  .rail {
+    gap: 13px;
+  }
+  .cravings img {
+    width: 74px;
+  }
+  .cravings,
+  .action {
+    font-size: 13px;
+  }
+  .deal {
+    font-size: 13px;
+    padding: 14px;
+  }
+  .deal a svg:last-child {
+    display: none;
+  }
+}
