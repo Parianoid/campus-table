@@ -49,3 +49,9 @@ docker-compose.yml
 README.md
 CHANGELOG.md
 LICENSE
+
+.env*
+.vercel
+.campus-parties
+temp
+*.sqlite*
