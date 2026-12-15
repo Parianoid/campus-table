@@ -86,6 +86,8 @@ type Details = {
   allergens: string;
   storage: string;
   nutrition?: Nutrition;
+  labelNote?: string;
+  labelSource?: string;
   source?: string;
   labels?: string[];
 };
@@ -188,6 +190,9 @@ const details: Record<string, Details> = {
     ...pack("8901058023787", "label", "ingredients"),
   },
   maggi: {
+    labelNote:
+      "The manufacturer lists up to 15% of daily iron needs in a 70 g pack.",
+    labelSource: "https://www.maggi.in/en/from-our-kitchen/",
     description:
       "Single pack of quick-cook noodles with a separate masala sachet.",
     ingredients:
@@ -197,6 +202,7 @@ const details: Record<string, Details> = {
     ...pack("8901058851298", "ingredients", "label"),
   },
   lassi: {
+    labelNote: "The 250 ml carton lists 15 g of protein.",
     description: "A mango-flavoured cultured dairy drink with sweeteners.",
     ingredients:
       "Milk solids, water, sweeteners, mango fruit compound, stabilisers and culture",
@@ -257,6 +263,7 @@ const details: Record<string, Details> = {
     allergens: verify,
     storage: cool,
     source: cocaCola + "kinley/product-kinley",
+    nutrition: ["100 ml", 0, 0, 0, 0, 0],
   },
 };
 
@@ -267,9 +274,13 @@ export const products: Product[] = stock.map(
     const image = `/catalogue/${packaged ? "market/" : ""}${id}.webp`;
     const extras =
       info.labels?.map((key) => `/catalogue/market/${id}-${key}.webp`) ?? [];
-    if (["apple", "banana", "tea"].includes(id))
+    if (["apple", "banana", "tea", "chips", "butter", "bread"].includes(id))
       extras.push(`/catalogue/${id}2.webp`);
     if (["coke", "thums"].includes(id)) extras.push("/catalogue/cola.webp");
+    if (["water", "soda"].includes(id))
+      extras.push("/catalogue/sparkling.webp");
+    if (id === "coffee") extras.push("/catalogue/foam.webp");
+    if (["bread", "butter"].includes(id)) extras.push("/catalogue/toast2.webp");
     return {
       ...info,
       id,

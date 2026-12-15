@@ -364,6 +364,21 @@ function Details({ product: p, ...actions }: Actions & { product: Product }) {
             <dd>{p.storage} Check the pack for the use-by date.</dd>
           </dl>
           <h2>Nutrition</h2>
+          {p.labelNote && (
+            <p>
+              {p.labelNote}{" "}
+              {p.labelSource && (
+                <a
+                  className={css.source}
+                  href={p.labelSource}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Manufacturer information <ArrowRight size={14} />
+                </a>
+              )}
+            </p>
+          )}
           {p.nutrition ? (
             <>
               <p>Per {p.nutrition[0]}</p>
@@ -382,7 +397,7 @@ function Details({ product: p, ...actions }: Actions & { product: Product }) {
             </>
           ) : (
             <p>
-              We couldn’t verify the nutrition panel for this pack. Check the
+              We couldn’t verify a full nutrition panel for this pack. Check the
               label before ordering.
             </p>
           )}

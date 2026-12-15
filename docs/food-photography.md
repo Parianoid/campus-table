@@ -56,3 +56,9 @@ The restaurant and canteen photographs illustrate dish types. Images from Wikime
 | [uttapam.webp](https://commons.wikimedia.org/wiki/File:Mini_Uttappam.jpg) | Ramesh NG | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | [vada.webp](https://commons.wikimedia.org/wiki/File:Medu_Vada.JPG) | Lubnakarim06 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | [wings.webp](https://commons.wikimedia.org/wiki/File:Buffalo_wings-01.jpg) | Clotee Pridgen Allochuku | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| [sparkling.webp](https://commons.wikimedia.org/wiki/File:Drinking_glass_00118.gif) | Nevit Dilmen (talk) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| [butter2.webp](https://commons.wikimedia.org/wiki/File:Toast_with_butter_-_Massachusetts.jpg) | Daderot | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
+| [bread2.webp](https://commons.wikimedia.org/wiki/File:Wei%C3%9Fbrot-1.jpg) | Rainer Zenz | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
+| [chips2.webp](https://commons.wikimedia.org/wiki/File:Potato_Chips.jpg) | Gaurav Dhwaj Khadka | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| [foam.webp](https://commons.wikimedia.org/wiki/File:Foaming_filter_coffee.jpg) | Charles Haynes | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| [toast2.webp](https://commons.wikimedia.org/wiki/File:Butter_Toast.jpg) | Gannu03 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |

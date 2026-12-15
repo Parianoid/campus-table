@@ -35,7 +35,7 @@ test("menu and market keys stay unambiguous for shared checkout", () => {
 test("grocery cards, galleries and nutrition panels reference existing assets and sources", () => {
   assert.equal(products.length, 20);
   for (const p of products) {
-    assert.ok(p.gallery.length >= 1 && p.gallery[0] === p.image);
+    assert.ok(new Set(p.gallery).size >= 2 && p.gallery[0] === p.image);
     for (const image of p.gallery)
       assert.ok(existsSync("public" + image), image);
     assert.ok(Number.isInteger(p.price) && p.mrp >= p.price && p.price > 0);
