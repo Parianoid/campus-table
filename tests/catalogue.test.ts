@@ -11,7 +11,7 @@ test("menu and market keys stay unambiguous for shared checkout", () => {
     new Set(restaurants.map((r) => r.slug)).size,
     restaurants.length,
   );
-  assert.ok(restaurants.length >= 12 && dishes.length >= 100);
+  assert.ok(restaurants.length >= 50 && dishes.length >= 400 && dishes.length <= 600);
   for (const restaurant of restaurants) {
     assert.ok(dishes.filter((d) => d.vendor === restaurant.name).length >= 6);
     assert.ok(existsSync("public" + photo(restaurant.image)));
@@ -30,6 +30,28 @@ test("menu and market keys stay unambiguous for shared checkout", () => {
       );
     }
   }
+});
+
+test("city menus cover the full budget and area range without duplicate branches", () => {
+  const areas = new Set(restaurants.map(r => r.area));
+  for (const location of ["Vile Parle", "Juhu", "Andheri", "Bandra", "Santacruz", "Powai",
+    "Ghatkopar", "Lower Parel", "Dadar", "Matunga", "Thane", "Kalyan"]) {
+    assert.ok(areas.has(location), location);
+  }
+  const bands = [150, 300, 500, 800, 1500, Infinity];
+  const prices = restaurants.map(r => r.priceForTwo / 200);
+  for (const [i, max] of bands.entries()) {
+    assert.ok(prices.some(n => n >= (bands[i-1] ?? 0) && n < max));
+  }
+  const menus = restaurants.map(r => dishes.filter(d => d.vendor === r.name).map(d => d.name).sort().join("|"));
+  assert.equal(new Set(menus).size, menus.length);
+  assert.equal(new Set(restaurants.map(r => r.lat + "," + r.lng)).size, restaurants.length);
+  for (const dish of dishes) {
+    if (dish.vegan) assert.ok(!dish.allergens.includes("Milk"), dish.id);
+    assert.ok(dish.ingredients.length && dish.portion && dish.method, dish.id);
+  }
+  const meals = dishes.filter(d => d.vendor === "Platform Seven" && d.price <= 30000 && d.stock);
+  assert.ok(meals.some(m => m.jain) && meals.some(m => !m.veg) && meals.some(m => m.vegan));
 });
 
 test("grocery cards, galleries and nutrition panels reference existing assets and sources", () => {

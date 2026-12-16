@@ -1,4 +1,5 @@
 import type { Receipt } from "./party";
+import { cityCover, cityDishes, cityMenus } from "./city-menus";
 
 export type Restaurant = {
   name: string; area: string; cuisine: string; image: string; eta: string; slug: string;
@@ -19,6 +20,12 @@ function outlet(name: string, area: string, street: string, cuisine: string, ima
 }
 
 // Competition fixtures. Prices, locations, ratings, recipes and service hours are illustrative.
+const cityBranches = cityMenus.map(([name, area, street, cuisine, cost, lat, lng, from, until, menu], i) =>
+  outlet(name, area, street, cuisine, cityCover(menu),
+    (40 + (name.length + i * 5) % 10) / 10, 156 + i * 39, cost, lat, lng,
+    cost < 500 ? 10 : cost < 1500 ? 16 : 23, cost < 2000, from, until),
+);
+
 export const restaurants = [
   outlet("Momo Junction", "Vile Parle", "SV Road", "Dumplings", "momos", 4.5, 834, 330, 19.105, 72.842, 12),
   outlet("Wok & Roll", "Juhu", "Gulmohar Road", "Momos and kathi rolls", "roll", 4.3, 523, 350, 19.111, 72.831, 15),
@@ -26,13 +33,14 @@ export const restaurants = [
   outlet("Gulmohar Lunch Club", "Juhu", "JVPD Scheme", "North Indian", "paneer", 4.4, 326, 380, 19.114, 72.83, 16),
   outlet("Parle Pav House", "Vile Parle", "Bhakti Vedanta Road", "Mumbai street food", "pav-bhaji", 4.7, 1330, 260, 19.105, 72.835, 9),
   outlet("Irla Dum Kitchen", "Irla", "Irla Market", "Dum biryani", "biryani", 4.6, 711, 460, 19.111, 72.839, 19, false),
-  outlet("Amar Fast Food", "Juhu", "Juhu Tara Road", "South Indian", "dosa", 4.4, 1662, 250, 19.101, 72.83, 12, true, 7, 24),
-  outlet("Ramdev", "Vile Parle", "Station Road", "Punjabi", "tikka", 4.3, 456, 350, 19.103, 72.843, 15, true, 10, 23),
+  outlet("Amar Fast Food", "Juhu", "3 Gulmohar Road, JVPD Scheme", "South Indian", "dosa", 4.4, 1662, 250, 19.107, 72.837, 12, true, 7, 24),
+  outlet("Ramdev", "Vile Parle", "115 SV Road, Irla", "Punjabi", "tikka", 4.3, 456, 350, 19.108, 72.84, 15, true, 10, 23),
   outlet("The Burger Bench", "Santacruz", "Tilak Road", "Burgers", "burger", 4.2, 638, 390, 19.09, 72.837, 14),
   outlet("Slice Society", "Andheri", "Azad Nagar", "Pizza", "pizza", 4.5, 487, 520, 19.126, 72.838, 18, false, 11, 24),
   outlet("After Class", "Juhu", "North South Road", "Desserts", "brownie", 4.8, 891, 290, 19.109, 72.832, 8),
   outlet("Chai on Ninth", "Vile Parle", "Ninth Road", "Tea and toast", "chai", 4.1, 256, 160, 19.104, 72.838, 7, true, 6, 22),
   outlet("Juhu Juice Bar", "Juhu", "Juhu Beach", "Fresh juices", "juice", 4.3, 925, 240, 19.099, 72.827, 9, true, 8, 23),
+  ...cityBranches,
 ];
 
 const originalPhotos = new Set(["momos", "roll", "chicken", "paneer", "pav-bhaji", "biryani"]);
@@ -260,6 +268,7 @@ export const dishes: Dish[] = [
     ["juice-shake", "Berry milkshake", "shake", "300 ml", 145, "strawberry, milk, banana", "Milk", "Blended"],
     ["rose", "Rose milkshake", "shake", "250 ml", 125, "rose syrup, milk, cream", "Milk", "Blended", { stock: 0 }],
   ]),
+  ...cityBranches.flatMap(({ name, slug }, index) => cityDishes(name, slug, cityMenus[index][9])),
 ];
 
 export const money = (paise: number) => new Intl.NumberFormat("en-IN", {
