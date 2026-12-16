@@ -78,7 +78,9 @@ export default function VenueMap({ list }: { list: Listing[] }) {
         >
           Search this area
         </button>
-        <span>{visible.length} places</span>
+        <span>
+          {visible.length} {visible.length === 1 ? "place" : "places"}
+        </span>
       </div>
       <div className="do-map">
         <div ref={ref} aria-label="Restaurant map" />

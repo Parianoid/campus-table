@@ -200,7 +200,7 @@ export function PlanBar({ full = false }: { full?: boolean }) {
   });
   return (
     <>
-      <div className="do-bar">
+      <div className={full ? "do-bar" : "do-bar do-compact"}>
         <button onClick={() => show("Location")}>
           <MapPin />
           {f.area}

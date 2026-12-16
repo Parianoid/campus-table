@@ -137,7 +137,7 @@ export function Discover({ section }: { section: string }) {
           onSubmit={(e) => {
             if (!home) {
               e.preventDefault();
-              apply({ q: text });
+              apply({ q: f.q.trim() });
             }
           }}
         >
@@ -146,12 +146,12 @@ export function Discover({ section }: { section: string }) {
             aria-label="Find restaurants"
             type="search"
             name="q"
-            value={text}
+            value={home ? text : f.q}
             onChange={(e) => {
-              setText(e.target.value);
-              if (!home) apply({ q: e.target.value });
+              if (home) setText(e.target.value);
+              else apply({ q: e.target.value });
             }}
-            placeholder="Restaurant, dish or neighbourhood"
+            placeholder="Restaurant, dish or area"
           />
           {home && (
             <button aria-label="Search restaurants">
@@ -249,7 +249,9 @@ export function Discover({ section }: { section: string }) {
             </button>
           </div>
           <div className="wrap">
-            <b>{display.length} places</b>
+            <b>
+              {display.length} {display.length === 1 ? "place" : "places"}
+            </b>
             {f.cuisine && (
               <button className="chip" onClick={() => apply({ cuisine: "" })}>
                 {f.cuisine}

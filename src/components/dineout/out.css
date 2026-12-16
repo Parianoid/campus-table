@@ -348,6 +348,11 @@
   z-index: 33;
   box-shadow: 0 7px 22px #0003;
 }
+.do-body:has(.dp-dock) .do-compare {
+  position: static;
+  justify-self: center;
+  transform: none;
+}
 .do-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -439,8 +444,15 @@
   .do-bar button {
     font-size: 13px;
     height: 41px;
-    padding: 0 11px;
+    padding: 0 9px;
     gap: 5px;
+  }
+  .do-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .do-bar svg:last-child:not(:only-child) {
+    display: none;
   }
   .do-shelf .circle {
     display: none;
@@ -493,6 +505,15 @@
   }
 }
 @media (max-width: 600px) {
+  .do-bar.do-compact {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .do-bar button {
+    flex-grow: 1;
+    justify-content: center;
+  }
   .do-grid {
     grid-template-columns: 100%;
     row-gap: 20px;
