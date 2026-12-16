@@ -44,7 +44,7 @@ export type Session = {
   receipt?: DiningReceipt;
   closed: boolean;
 };
-type Room = Session & { owners: string[] };
+type Room = Session & { owners: string[]; creator: string };
 export type Register = {
   rooms: Room[];
   payments: { owner: string; booking?: string; receipt: DiningReceipt }[];
@@ -76,6 +76,7 @@ export type Snapshot = {
 export type Command = {
   action: string;
   operation: string;
+  reservation?: string;
   id?: string;
   name?: string;
   seat?: string;
@@ -128,6 +129,7 @@ const text = (s: unknown) => {
 const publicRoom = (r: Room) => {
   const copy: Partial<Room> = { ...r };
   delete copy.owners;
+  delete copy.creator;
   return copy as Session;
 };
 export function updateDining(
@@ -138,7 +140,7 @@ export function updateDining(
   now = Date.now(),
 ): Snapshot {
   const { slug, booking, owner, staff, configured } = a;
-  const manager = (r: Room) => staff || (!configured && r.owners[0] === owner);
+  const manager = (r: Room) => staff || (!configured && r.creator === owner);
   const session = (sid: string) => state.rooms.find((r) => r.id === sid);
   let r = session(id);
   const key = owner + ":" + cmd?.operation;
@@ -152,8 +154,8 @@ export function updateDining(
       );
       check(seat, "Choose a table");
       check(
-        !configured || !!booking || staff,
-        "Scan your table QR or use a reservation",
+        !configured || booking?.status === "Seated" || staff,
+        "Scan your table QR or ask the restaurant to check you in",
       );
       check(
         !state.rooms.some(
@@ -175,8 +177,9 @@ export function updateDining(
         offer: booking?.offer,
         started: now,
         capacity: seat.capacity,
-        names: [text(cmd.name)],
-        owners: [owner],
+        creator: owner,
+        names: cmd.name === undefined ? [] : [text(cmd.name)],
+        owners: cmd.name === undefined ? [] : [owner],
         tickets: [],
         version: 1,
         requests: [],
@@ -184,6 +187,7 @@ export function updateDining(
       };
       state.rooms.push(r);
     } else if (action === "checkout") {
+      check(!r || r.booking === booking?.id, "Verify this table’s reservation");
       check(
         !id ||
           (r &&
@@ -214,7 +218,7 @@ export function updateDining(
       const items = r ? r.tickets : cleanLines(slug, cmd.lines ?? []);
       const bill = diningBill(slug, items, {
         time: r?.bookedFor ?? booking?.slot ?? r?.started ?? now,
-        guests: booking?.guests ?? r?.names.length ?? split.names.length,
+        guests: r?.names.length ?? booking?.guests ?? split.names.length,
         booked: !!(booking || r?.booking),
         student: ctx.student === true,
         birthday: ctx.birthday === true,

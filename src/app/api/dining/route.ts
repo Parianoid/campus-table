@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { transact } from "@/lib/db";
 import { DiningError } from "@/lib/dining";
 import { updateDining, emptyRegister } from "@/lib/dining-session";
-import { staffAccess, verifyBooking, digest } from "@/lib/reserve-store";
+import {
+  staffAccess,
+  verifyBooking,
+  digest,
+  releaseBooking,
+} from "@/lib/reserve-store";
 import { restaurants } from "@/lib/campus";
 export const runtime = "nodejs";
 async function handle(req: NextRequest) {
@@ -22,7 +27,7 @@ async function handle(req: NextRequest) {
     const device = req.cookies.get("ct-diner")?.value;
     const fresh = !device || !/^[a-f0-9-]{36}$/.test(device);
     const token = fresh ? crypto.randomUUID() : device;
-    let cmd;
+    let cmd: import("@/lib/dining-session").Command | undefined;
     if (req.method === "POST") {
       const origin = req.headers.get("origin");
       if (
@@ -38,8 +43,10 @@ async function handle(req: NextRequest) {
       if (typeof cmd?.operation !== "string")
         return reply({ error: "Missing operation" }, 400);
     }
-    const b = booking ? await verifyBooking(req, slug, booking) : null;
-    if (booking && !b)
+    const reservation =
+      (cmd?.action === "checkout" && cmd.reservation) || booking;
+    const b = reservation ? await verifyBooking(req, slug, reservation) : null;
+    if (reservation && !b)
       return reply({ error: "Reservation unavailable for this device" }, 403);
     const snapshot = await transact("dining:v1:" + slug, emptyRegister(), (s) =>
       updateDining(
@@ -49,6 +56,11 @@ async function handle(req: NextRequest) {
         cmd,
       ),
     );
+    const released = snapshot.rooms.find(
+      (s) => s.id === id && s.closed,
+    )?.booking;
+    if (cmd?.action === "close" && released)
+      await releaseBooking(slug, released);
     const response = reply(snapshot);
     if (fresh)
       response.cookies.set("ct-diner", token, {
