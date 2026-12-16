@@ -59,7 +59,7 @@ async function handler(req: NextRequest) {
     const manager = q.get("staff") === "1" && !!slug;
     const access = staffAccess(req, slug);
     let staff = manager && access.staff && device === existing;
-    let action,
+    let action: import("@/lib/reserve-store").Action | undefined,
       operation = "",
       token: string | undefined;
     if (req.method === "POST") {
@@ -106,7 +106,9 @@ async function handler(req: NextRequest) {
           !/^[0-9a-f-]{36}$/.test(body.operation)
         )
           return fail("Invalid request.");
-        action = body.action;
+        if (typeof body.action.kind !== "string")
+          return fail("Unknown action.");
+        action = body.action as import("@/lib/reserve-store").Action;
         operation = body.operation;
         if (manager && access.configured && !staff)
           return fail("Unlock the merchant workspace.", 403);

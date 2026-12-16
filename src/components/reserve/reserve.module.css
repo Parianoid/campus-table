@@ -1,0 +1,347 @@
+.root,
+.panel,
+.ticket,
+.summary,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.root {
+  gap: 24px;
+}
+.root h2 {
+  font-size: 23px;
+}
+.root p,
+.root small {
+  color: #575766;
+  overflow-wrap: anywhere;
+}
+.root small {
+  font-size: 13px;
+}
+.root a {
+  font-weight: 720;
+}
+.root summary {
+  cursor: pointer;
+  color: var(--action);
+  font-weight: 700;
+}
+.root button {
+  transition:
+    background 0.18s,
+    transform 0.18s;
+}
+.root button:active {
+  transform: scale(0.96);
+}
+.root input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 15px;
+  border: 1px solid #dddde6;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 16px;
+  margin-top: 6px;
+}
+.root label {
+  font-weight: 680;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.panel,
+.ticket,
+.summary {
+  padding: 24px;
+  background: white;
+  border-radius: 24px;
+  border: 1px solid #e3e3e8;
+  box-shadow: 0 8px 22px #23233005;
+}
+.panel h2:not(:first-child) {
+  margin-top: 12px;
+}
+.summary {
+  position: sticky;
+  top: 100px;
+  box-shadow: 0 12px 28px #2612090d;
+  max-height: calc(100dvh - 125px);
+  overflow: auto;
+}
+.summary > img {
+  width: 100%;
+  height: 128px;
+  border-radius: 14px;
+  flex: none;
+}
+.ticket {
+  max-width: 790px;
+  width: 100%;
+  margin-inline: auto;
+}
+.ticket img {
+  flex: none;
+}
+.chips,
+.legend,
+.calendar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chips button,
+.chips a,
+.calendar button {
+  font-size: 14px;
+  padding: 10px 14px;
+  min-height: 42px;
+  border-radius: 28px;
+  border: 1px solid #dddde6;
+  background: #fff;
+  font-weight: 680;
+}
+.calendar {
+  position: relative;
+  flex-wrap: nowrap;
+  overflow: auto;
+  padding: 5px 4px 12px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.calendar button {
+  display: grid;
+  min-width: 71px;
+  gap: 3px;
+  padding: 10px 5px;
+  font-size: 12px;
+  border-radius: 18px;
+  scroll-snap-align: start;
+}
+.calendar strong {
+  font-size: 21px;
+  line-height: 1;
+}
+.chips button[aria-pressed="true"],
+.chips button:hover,
+.chips a:hover,
+.calendar button[aria-pressed="true"] {
+  background: #ffede3;
+  border-color: #f75613;
+  color: #a43300;
+}
+.calendar button[aria-pressed="true"] {
+  animation: pop 0.25s ease-out;
+  background: #c53e00;
+  color: white;
+}
+.calendar button[aria-pressed="true"] small {
+  color: white;
+}
+.error {
+  background: #fff3e9;
+  padding: 14px;
+  border-radius: 12px;
+  position: sticky;
+  top: 82px;
+  z-index: 9;
+}
+.error button {
+  font-weight: 700;
+  color: var(--action);
+}
+.map {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.8;
+  min-height: 252px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 31px, #29223905 31px 32px),
+    repeating-linear-gradient(0deg, #f9f7f5 0 31px, #eeeae6 31px 32px);
+  border-radius: 20px;
+  border: 3px solid #ece7e0;
+}
+.map:before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 5%;
+  width: 42%;
+  border-top: 4px solid #89baca;
+}
+.route {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 7px;
+  font-size: 12px;
+  color: #565568;
+  background: #ffffffab;
+}
+.route span {
+  flex: 1;
+  border-top: 2px dashed #9494a1;
+}
+.table {
+  position: absolute;
+  width: 19%;
+  min-height: 46px;
+  height: 19%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 2px 5px #0001;
+  color: #147442;
+  border: 1px solid #56a27b;
+  font-size: 14px;
+}
+.table small {
+  font-size: 12px;
+  color: inherit;
+}
+.table i {
+  width: 17%;
+  height: 7px;
+  position: absolute;
+  background: currentColor;
+  translate: -50% 0;
+  border-radius: 2px;
+}
+.table:disabled {
+  opacity: 1;
+}
+.table[data-state="Reserved"] {
+  background: #f2ecff;
+  color: #5e3f93;
+  border-color: #866db9;
+}
+.table[data-state="Unavailable"] {
+  background: #ededf1;
+  color: #65656e;
+  border-color: #b9b9c3;
+}
+.table[data-state="Held"] {
+  color: #8d5500;
+  background: #fff0ca;
+  border-color: #c79535;
+}
+.table[data-state="Selected"] {
+  animation: pop 0.3s;
+  background: #ffede3;
+  color: #ad3200;
+  border: 2px solid #f95200;
+}
+.legend {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 12px 0;
+}
+.legend svg {
+  width: 14px;
+  height: 14px;
+}
+.confetti {
+  background:
+    radial-gradient(circle at 6% 31%, #ffb382 3px, transparent 4px),
+    radial-gradient(circle at 88% 70%, #ff986a 4px, transparent 5px),
+    linear-gradient(125deg, #a52800, #e34600);
+  color: white;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-size: 22px;
+  padding: 26px 10px;
+  text-align: center;
+  border-radius: 18px;
+  animation: rise 0.35s;
+}
+.confetti svg {
+  margin-right: 10px;
+  animation: pop 0.48s ease-out 2;
+}
+@keyframes pop {
+  0% {
+    scale: 0.94;
+  }
+  60% {
+    scale: 1.045;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@media (max-width: 840px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    position: static;
+    max-height: none;
+  }
+  .summary > img {
+    height: 180px;
+  }
+}
+@media (max-width: 600px) {
+  .panel,
+  .ticket,
+  .summary {
+    padding: 15px;
+    gap: 13px;
+  }
+  .root h2 {
+    font-size: 20px;
+  }
+  .chips button,
+  .chips a {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  .map {
+    width: calc(100% + 12px);
+    margin: 0 -6px;
+  }
+  .table {
+    font-size: 11px;
+  }
+  .table small,
+  .route {
+    font-size: 10px;
+  }
+  .ticket img {
+    width: 82px;
+    height: 82px;
+  }
+  .ticket h2 {
+    font-size: 18px;
+  }
+  .ticket b {
+    font-size: 12px;
+  }
+  .confetti {
+    font-size: 18px;
+  }
+  .legend {
+    font-size: 11px;
+  }
+}

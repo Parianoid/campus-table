@@ -100,6 +100,17 @@ export async function verifyBooking(
     return b ? publicBooking(b) : null;
   });
 }
+export async function releaseBooking(slug: string, id: string) {
+  return transact(key, emptyLedger(), (s) => {
+    const b = s.bookings.find(
+      (row) => row.id === id && row.slug === slug && row.status === "Seated",
+    );
+    if (b) {
+      b.status = "Completed";
+      b.revision++;
+    }
+  });
+}
 export function expire(s: Ledger, now: number) {
   s.blocks = s.blocks.filter((x) => x.slot + duration > now);
   s.holds = s.holds.filter((h) => h.expires > now && h.slot > now);
@@ -204,7 +215,9 @@ export function update(
       Number.isSafeInteger(slot) &&
       slot > now &&
       slot - now <= 32 * 86400000 &&
-      slots(slug, day(slot), now).includes(slot);
+      slots(slug, day(slot), kind === "book" ? now - holdLength : now).includes(
+        slot,
+      );
     if (kind === "hold" || kind === "wait" || kind === "book") {
       check(
         validTime &&
