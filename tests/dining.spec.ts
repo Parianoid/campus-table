@@ -21,6 +21,34 @@ async function meal(page: Page, other?: string) {
   if (other) await modal.getByText(other, { exact: true }).click();
   await btn(page, /^Add ·/).click();
 }
+test("dining category links land below the sticky header and respect meal filters", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(base + "/menu");
+  const links = page.locator('a[href^="#dishes-"]');
+  await links.first().waitFor();
+  expect(await links.count()).toBeGreaterThan(1);
+  for (const link of await links.all()) {
+    const target = await link.getAttribute("href");
+    await link.click();
+    const heading = page.locator(target! + " h2");
+    await expect(heading).toBeInViewport();
+    await expect(heading).toHaveText(await link.innerText());
+    expect((await heading.boundingBox())!.y).toBeGreaterThan(105);
+  }
+  await shot(page, "categories");
+  await btn(page, "Jain").click();
+  await expect(
+    page.locator('section[id^="dishes-"] article').first(),
+  ).toContainText("Jain available");
+  await expect(
+    page
+      .locator('section[id^="dishes-"] article')
+      .filter({ hasText: "Non-veg" }),
+  ).toHaveCount(0);
+});
 test("dining estimate, shared bill, receipts and settlement survive refresh", async ({
   page,
 }) => {
