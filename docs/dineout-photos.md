@@ -1,0 +1,28 @@
+# Dineout photography
+
+Illustrative restaurant scenes and dining photography from [Unsplash](https://unsplash.com/license), resized and converted to WebP. No photo represents a verified branch, floor plan, menu or endorsement. Numbers match the bundled filenames.
+
+- [r0.webp](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4)
+- [r1.webp](https://images.unsplash.com/photo-1552566626-52f8b828add9)
+- [r2.webp](https://images.unsplash.com/photo-1514933651103-005eec06c04b)
+- [r3.webp](https://images.unsplash.com/photo-1559339352-11d035aa65de)
+- [r4.webp](https://images.unsplash.com/photo-1555396273-367ea4eb4db5)
+- [r5.webp](https://images.unsplash.com/photo-1528605248644-14dd04022da1)
+- [r6.webp](https://images.unsplash.com/photo-1414235077428-338989a2e8c0)
+- [r7.webp](https://images.unsplash.com/photo-1511795409834-ef04bbd61622)
+- [r8.webp](https://images.unsplash.com/photo-1521017432531-fbd92d768814)
+- [r9.webp](https://images.unsplash.com/photo-1442512595331-e89e73853f31)
+- [r10.webp](https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb)
+- [r12.webp](https://images.unsplash.com/photo-1498654896293-37aacf113fd9)
+- [r13.webp](https://images.unsplash.com/photo-1551632436-cbf8dd35adfa)
+- [r14.webp](https://images.unsplash.com/photo-1544148103-0773bf10d330)
+- [r15.webp](https://images.unsplash.com/photo-1504674900247-0877df9cc836)
+- [r16.webp](https://images.unsplash.com/photo-1517457373958-b7bdd4587205)
+- [r17.webp](https://images.unsplash.com/photo-1600891964599-f61ba0e24092)
+- [r18.webp](https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c)
+- [r20.webp](https://images.unsplash.com/photo-1537047902294-62a40c20a6ae)
+- [r22.webp](https://images.unsplash.com/photo-1559925393-8be0ec4767c8)
+- [r24.webp](https://images.unsplash.com/photo-1521917441209-e886f0404a7b)
+- [r25.webp](https://images.unsplash.com/photo-1517638851339-a711cfcf3279)
+- [r27.webp](https://images.unsplash.com/photo-1519181245277-cffeb31da2e3)
+- [r28.webp](https://images.unsplash.com/photo-1554679665-f5537f187268)
