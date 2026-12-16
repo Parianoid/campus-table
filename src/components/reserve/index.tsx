@@ -40,23 +40,6 @@ import {
 } from "./shared";
 import c from "./reserve.module.css";
 export { Staff } from "./staff";
-async function report(b: Booking) {
-  if (!b.group) return "";
-  try {
-    const res = await fetch(
-      "/api/consensus?id=" + encodeURIComponent(b.group),
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "booked", slug: b.slug, booking: b.id }),
-      },
-    );
-    if (!res.ok) return (await res.json()).error || "Could not notify group.";
-    return "";
-  } catch {
-    return "Could not notify your group. Check connectivity.";
-  }
-}
 function Ticket({
   b,
   l,
@@ -228,11 +211,10 @@ export function Reserve({ slug }: { slug: string }) {
 function Visit({ slug }: { slug: string }) {
   const l = useLedger(slug);
   const [confirmed, set] = useState("");
-  const [notice, warn] = useState("");
+
   const b = l.data?.bookings.find((x) => x.id === confirmed);
-  async function done(ticket: Booking) {
+  function done(ticket: Booking) {
     set(ticket.id);
-    warn(ticket.status === "Waitlisted" ? "" : await report(ticket));
     window.scrollTo({ top: 0 });
   }
   return (
@@ -248,11 +230,6 @@ function Visit({ slug }: { slug: string }) {
             l={l}
             celebrate={upcoming(b) || b.status === "Waitlisted"}
           />
-          {notice && (
-            <p className={c.error} role="alert">
-              {notice} <button onClick={() => done(b)}>Notify again</button>
-            </p>
-          )}
           <Link className="cta" href="/dineout/bookings">
             My bookings
           </Link>

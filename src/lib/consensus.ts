@@ -64,7 +64,6 @@ export type Command = {
   date?: string;
   going?: boolean;
   revision?: number;
-  booking?: string;
 };
 export class GroupError extends Error {}
 function check(x: unknown, msg = "Check your preferences."): asserts x {
@@ -326,32 +325,6 @@ export function consensus(
       me.pref.name + (me.going ? " confirmed attendance" : " is undecided"),
     );
   }
-  if (c.action === "booked") {
-    check(
-      host &&
-        reservation &&
-        reservation.id === c.booking &&
-        reservation.slug === s.chosen &&
-        reservation.guests === s.members.length &&
-        day(reservation.slot) === s.date &&
-        s.members.every(
-          (m) =>
-            hour(reservation.slot) >= m.pref.from &&
-            hour(reservation.slot) <= m.pref.until &&
-            (m.pref.zone === "Any" ||
-              seats(reservation.slug).some(
-                (t) => t.id === reservation.seat && t.zone === m.pref.zone,
-              )),
-        ),
-      "This booking differs from the group plan. Review it in Bookings.",
-    );
-    if (!s.booking) {
-      s.booking = reservation.id;
-      notify(
-        "Table booked at " + venues.find((v) => v.slug === s.chosen)?.name,
-      );
-    }
-  }
   check(
     [
       "read",
@@ -362,7 +335,6 @@ export function consensus(
       "select",
       "attend",
       "date",
-      "booked",
     ].includes(c.action),
   );
   const rejected: { slug: string; reason: string }[] = [];

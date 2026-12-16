@@ -7,13 +7,9 @@ import {
   GroupError,
   consensus,
   emptyCircle,
-  type Circle,
   type Command,
 } from "@/lib/consensus";
 export const runtime = "nodejs";
-type Ledger = ReturnType<typeof emptyLedger> & {
-  circles?: Record<string, Circle>;
-};
 const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 async function handle(req: NextRequest) {
   const reply = (body: unknown, status = 200) =>
@@ -42,7 +38,7 @@ async function handle(req: NextRequest) {
       if (!command || typeof command.action !== "string")
         throw new GroupError("Invalid request.");
     }
-    const result = await transact(key, emptyLedger() as Ledger, (s) => {
+    const result = await transact(key, emptyLedger(), (s) => {
       const now = Date.now();
       expire(s, now);
       const circles = (s.circles ??= {});
@@ -50,9 +46,11 @@ async function handle(req: NextRequest) {
       const booking = s.bookings.find(
         (b) =>
           b.group === id &&
-          b.id === (circle.booking || command.booking) &&
+          b.id === circle.booking &&
           b.owner === circle.members[0]?.owner &&
-          occupiesOrCompleted(b.status),
+          (occupies(b) ||
+            b.status === "Completed" ||
+            b.status === "Waitlisted"),
       );
       const busy: Record<string, Space[]> = {};
       function add(
@@ -89,8 +87,5 @@ async function handle(req: NextRequest) {
       503,
     );
   }
-}
-function occupiesOrCompleted(status: string) {
-  return ["Accepted", "Confirmed", "Seated", "Completed"].includes(status);
 }
 export { handle as GET, handle as POST };

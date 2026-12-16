@@ -74,7 +74,9 @@ test("capacity, overlapping slots, hold expiry, waitlist, cancellation and reass
   );
 });
 delete process.env.POSTGRES_URL;
-delete process.env.DATABASE_URL;
+if (process.env.TEST_DATABASE_URL)
+  process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
+else delete process.env.DATABASE_URL;
 delete process.env.VERCEL;
 process.env.CAMPUS_PARTY_DIR = mkdtempSync(join(tmpdir(), "reserve-"));
 test("concurrent clients serialize holds, staff access stays at its merchant", async () => {

@@ -27,11 +27,13 @@ import {
 import { venues } from "./venues";
 import { diningBill } from "./dining";
 import { dishes } from "./campus";
+import { match, type Circle } from "./consensus";
 type Owner = { owner: string };
 type BookingRow = Booking & Owner;
 type HoldRow = Hold & Owner;
 type Block = { slug: string; slot: number; seat: string };
 type Ledger = {
+  circles?: Record<string, Circle>;
   bookings: BookingRow[];
   holds: HoldRow[];
   blocks: Block[];
@@ -323,6 +325,51 @@ export function update(
           status: kind === "wait" ? "Waitlisted" : "Confirmed",
           revision: (b?.revision ?? 0) + 1,
         };
+        check(!b || group === b.group, "Keep the original group when editing.");
+        if (group) {
+          const plan = s.circles?.[group];
+          check(
+            plan &&
+              plan.members[0]?.owner === owner &&
+              plan.chosen === slug &&
+              plan.date === day(slot) &&
+              plan.members.length === guests &&
+              (!plan.booking || plan.booking === id),
+            "Your group changed. Reopen the plan and confirm your choice.",
+          );
+          const preferences = plan.members.map((m) => m.pref);
+          check(
+            preferences.every(
+              (p) =>
+                p.from <= hour(slot) &&
+                hour(slot) <= p.until &&
+                (kind === "wait" ||
+                  p.zone === "Any" ||
+                  p.zone === selected?.zone),
+            ),
+            "Choose a time and seat that match the group preferences.",
+          );
+          const quote = match(
+            venue(slug),
+            preferences.map((p) => ({
+              ...p,
+              from: hour(slot),
+              until: hour(slot),
+            })),
+            plan.date,
+            now,
+          );
+          check(
+            quote.shares,
+            "Check the group's preferences and estimated cost for this time.",
+          );
+          plan.booking = record.id;
+          plan.revision++;
+          plan.events = [
+            record.status + " · " + venue(slug).name + " · " + hour(slot),
+            ...plan.events,
+          ].slice(0, 12);
+        }
         if (b) Object.assign(b, record);
         else s.bookings.unshift(record);
       }
@@ -373,6 +420,13 @@ export function update(
           "Select an available table of the correct size.",
         );
         b.seat = selected.id;
+        check(
+          !b.group ||
+            s.circles?.[b.group]?.members.every(
+              (m) => m.pref.zone === "Any" || m.pref.zone === selected.zone,
+            ),
+          "Check this group's seating preferences.",
+        );
         b.status = "Accepted";
       } else if (kind === "accept" && manager && b.status === "Confirmed")
         b.status = "Accepted";

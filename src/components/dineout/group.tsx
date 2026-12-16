@@ -27,6 +27,14 @@ import { Sheet } from "../shop/ui";
 import "./group.css";
 type Joined = Extract<PlanView, { preview: false }>;
 const venue = (slug: string) => venues.find((v) => v.slug === slug)!;
+function centerSelection(el: HTMLButtonElement | null) {
+  if (!el?.parentElement) return;
+  const rail = el.parentElement;
+  rail.scrollLeft +=
+    el.getBoundingClientRect().left -
+    rail.getBoundingClientRect().left -
+    (rail.clientWidth - el.clientWidth) / 2;
+}
 function Dates({ value, set }: { value: string; set: (s: string) => void }) {
   const [now] = useState(Date.now);
   return (
@@ -39,6 +47,7 @@ function Dates({ value, set }: { value: string; set: (s: string) => void }) {
             className="chip"
             key={i}
             aria-pressed={day(t) === value}
+            ref={day(t) === value ? centerSelection : undefined}
             onClick={() => set(day(t))}
           >
             {dateText(t)}
@@ -72,6 +81,7 @@ function Preferences({
             key={x}
             className="chip"
             aria-pressed={p[key] === x}
+            ref={p[key] === x ? centerSelection : undefined}
             onClick={() => set({ ...p, [key]: x })}
           >
             {x}
