@@ -12,6 +12,7 @@ import {
   TicketCheck,
 } from "lucide-react";
 import { diningBill } from "@/lib/dining";
+import { Celebration } from "./celebration";
 import { money, photo } from "@/lib/campus";
 import { linkTo, menuFor } from "@/lib/venues";
 import {
@@ -80,6 +81,7 @@ function Ticket({
     <article className={c.ticket}>
       {celebrate && (
         <div className={c.confetti}>
+          {b.seat && <Celebration />}
           <TicketCheck />{" "}
           {b.seat ? "Your table is booked" : "You’re on the waitlist"}
         </div>

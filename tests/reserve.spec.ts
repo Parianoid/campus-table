@@ -56,6 +56,7 @@ test("table hold, waitlist, cancellation, booking and verified staff handoff", a
     await expect(guest.getByText(/Held for/)).toBeVisible();
     await capture(guest, "mobile");
     await submit(guest, "Kabir");
+    await expect(guest.locator("article canvas")).toBeHidden();
     await guest.getByRole("link", { name: "Staff check-in" }).click();
     await btn(guest, "Check in & seat").first().click();
     await expect(btn(guest, "Complete & release").first()).toBeVisible();
