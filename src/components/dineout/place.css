@@ -1,0 +1,235 @@
+.dp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.dp-cover {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 6px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  height: clamp(210px, 30vw, 420px);
+}
+.dp-cover img {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: filter 0.3s;
+}
+.dp-cover:hover img {
+  filter: brightness(0.88);
+}
+.dp-cover img:first-child {
+  grid-row: span 2;
+}
+.dp-cover b {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: white;
+}
+.dp-info,
+.dp-dock,
+.dp-tabs,
+.dp-thumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dp-info {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.dp-info p {
+  margin-top: 6px;
+}
+.dp-info span {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dp-columns {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+.dp-tabs,
+.dp-thumbs {
+  overflow: auto;
+  scrollbar-width: none;
+}
+.dp-tabs {
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.dp-tabs a {
+  font-weight: 750;
+  padding: 10px 0;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.dp-tabs a[aria-current] {
+  color: #bd4000;
+  border-bottom: 3px solid var(--orange);
+}
+.dp-dock {
+  position: sticky;
+  bottom: 10px;
+  background: white;
+  padding: 12px;
+  border-radius: 20px;
+  box-shadow: 0 4px 28px #26170824;
+  justify-content: center;
+  justify-self: center;
+  z-index: 8;
+  max-width: 100%;
+}
+.dp-dock button[aria-pressed="true"] {
+  color: #cc3700;
+}
+.dp-dock button[role="status"] {
+  position: absolute;
+  bottom: 100%;
+  background: #212121;
+  color: white;
+  border-radius: 18px;
+  padding: 12px;
+}
+.dp-grid,
+.dp-deals {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.dp-grid img {
+  display: block;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  margin-bottom: 10px;
+}
+.dp-grid > * {
+  font-weight: 700;
+  text-align: left;
+  align-self: start;
+}
+.dp-deals {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.dp-deals details {
+  background: #fff3eb;
+  border-radius: 16px;
+  padding: 15px;
+}
+.dp-deals summary {
+  cursor: pointer;
+  font-weight: 750;
+  list-style: none;
+}
+.dp-deals summary:after {
+  content: " +";
+  color: #b63c00;
+}
+.dp-deals summary svg {
+  vertical-align: middle;
+  color: #b63c00;
+  margin-right: 4px;
+}
+.dp-deals details[open] summary:after {
+  content: " −";
+}
+.dp-deals details[open] p {
+  margin: 12px 0;
+  animation: doEnter 0.2s;
+}
+dialog.dp-light {
+  margin: auto;
+  color: white;
+  background: #101010;
+  border: none;
+  width: 100vw;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  padding: 3vh 3vw;
+}
+.dp-light .circle {
+  color: #111;
+  flex-shrink: 0;
+}
+.dp-zoom {
+  height: 65dvh;
+  overflow: auto;
+  margin: 12px 0;
+}
+.dp-zoom img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  animation: doEnter 0.22s;
+}
+.dp-thumbs button {
+  flex-shrink: 0;
+  border: 3px solid transparent;
+}
+.dp-thumbs img {
+  object-fit: cover;
+  display: block;
+}
+.dp-thumbs button[aria-pressed="true"] {
+  border-color: var(--orange);
+}
+@media (max-width: 1050px) {
+  .dp-dock {
+    bottom: 78px;
+  }
+}
+@media (max-width: 760px) {
+  .dp-grid,
+  .dp-deals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 14px;
+    gap: 12px;
+  }
+  .dp-columns {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .dp-dock {
+    gap: 4px;
+    padding: 8px 5px;
+  }
+  .dp-dock .cta,
+  .dp-dock .chip {
+    font-size: 13px;
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
+  .dp-dock .circle {
+    width: 33px;
+  }
+  .dp-tabs {
+    font-size: 14px;
+    gap: 16px;
+  }
+  .dp-light .spread {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .dp-light .circle {
+    width: 34px;
+  }
+  .dp-deals details {
+    padding: 10px;
+  }
+}

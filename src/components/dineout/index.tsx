@@ -10,6 +10,7 @@ import {
 import { Plan } from "./preferences";
 import { Dining } from "../dining";
 import { Discover } from "./discover";
+import { Place } from "./place";
 import "./out.css";
 import { Staff, Reserve, Bookings } from "../reserve";
 export function Dineout({
@@ -53,7 +54,11 @@ export function Dineout({
           <Dining slug={slug} screen={tab} />
         ) : (
           <Plan>
-            <Discover section={section} />
+            {slug ? (
+              <Place slug={slug} tab={tab} />
+            ) : (
+              <Discover section={section} />
+            )}
           </Plan>
         )}
       </div>
