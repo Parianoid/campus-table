@@ -14,7 +14,7 @@ export const interiors = [0, 4, 24, 1, 8, 2, 13, 14, 20, 18, 25, 3, 22];
 export const scene = (n: number) => "/dineout/r" + n + ".webp";
 export const front = (v: Venue) =>
   scene(
-    v.facilities.includes("Sea view")
+    v.facilities.includes("Sea view") && venues.indexOf(v) % 3 === 0
       ? 3
       : interiors[venues.indexOf(v) % interiors.length],
   );

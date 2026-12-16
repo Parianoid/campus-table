@@ -201,6 +201,7 @@ function Hero({ title, children }: { title: string; children: ReactNode }) {
       <div>
         <h1>{title}</h1>
         {children}
+        <Link href="/dineout/group">Dining out? Plan a table together →</Link>
       </div>
       <Disco />
     </div>

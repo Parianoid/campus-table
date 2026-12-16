@@ -10,6 +10,7 @@ import {
 import { Plan } from "./preferences";
 import { Dining } from "../dining";
 import { Discover } from "./discover";
+import { Group } from "./group";
 import { Place } from "./place";
 import "./out.css";
 import { Staff, Reserve, Bookings } from "../reserve";
@@ -46,6 +47,8 @@ export function Dineout({
       <div key={section + slug + tab} className="do-body">
         {section === "bookings" ? (
           <Bookings />
+        ) : section === "group" ? (
+          <Group />
         ) : section === "staff" ? (
           <Staff slug={slug} />
         ) : tab === "reserve" ? (
