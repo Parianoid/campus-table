@@ -1,4 +1,4 @@
-# Campus Table V4
+# Campus Table V5
 
 A Mumbai campus food-ordering demo for Food for Thought 2.0. [Open Campus Table](https://campus-table-beta.vercel.app). Menus, merchant participation, hours, addresses, prices, reviews, delivery operations, inventory and payments are illustrative. Use fictional names. No real payment data is needed.
 
@@ -13,7 +13,27 @@ npm run dev -- --port 3100
 
 Open http://localhost:3100. The default local store is SQLite under `.campus-parties/`. To isolate a walkthrough set `CAMPUS_PARTY_DIR` to a new directory before starting. Browser storage holds the draft basket, search history and older demo records.
 
-## Walkthrough
+## Dineout
+
+Open [Dineout](http://localhost:3100/dineout) for 53 Mumbai-area listings and 425 menu entries. Start with **Platform Seven**. Use separate browser profiles for friends. All restaurant participation, offers, bookings and payments are simulated. A QR code opens a demo session and has no value at a real restaurant.
+
+1. Use **Explore** to narrow the map or list by location, date, seating, budget and diet. Compare up to three venues. The map uses [OpenStreetMap](https://www.openstreetmap.org/copyright) tiles and needs internet access. The list works independently.
+2. Open **Plan together** and invite three friends. Try vegetarian ₹400, non-vegetarian ₹700, Jain ₹500 and vegetarian ₹350. The matcher tries in-stock meal options and checks each tax-inclusive share after a qualifying offer. It considers the cheapest eligible basket and individual substitutions across promotion windows. It can miss combinations that require several simultaneous substitutions. Preferences for cuisine and neighbourhood break points ties. Travel limits, diets, personal caps, seating and arrival windows are required.
+3. Rank restaurants, choose a match as host and book a table. Each booking lasts 90 minutes. Table holds last four minutes. Booking and group updates share a transaction. Guests can confirm attendance. Invitees see suggested dishes, names, travel estimates, votes and costs. Only your session receives your spending limit. Use fictional names and keep invite links private.
+4. Open **Bookings** to change a reservation, show a ticket or open staff check-in. The restaurant staff workspace supports assignments, waitlists, service requests and preparation. Complete the visit to enable an anonymous review. Only publish demo feedback.
+5. Open **At table** to create or join an order. Share the table QR with another profile, add a shared dish, order another round and request water. Review the bill, assign items, simulate payments and release the table. For a phone, use a reachable HTTPS host. A phone cannot reach your computer through a localhost QR.
+
+### Dineout persistence
+
+The PostgreSQL adapter creates its schema and state table on first use. No V4 record conversion is required. The reservation row `dineout:reservations:v1` holds seat blocks, holds, reservations, waitlists, group plans, votes and completed-visit feedback. Per-branch `dining:v1:<slug>` records hold service rounds, requests, allocations, payments and receipts. Closing a session and releasing a linked reservation are separate retryable steps. Device cookies identify diners. Group updates and table status use polling. Draft meal estimates, saved venues and recent views are local.
+
+The bundled catalogue drives discovery and pricing. To retain an optional, immutable PostgreSQL reporting snapshot, point `DATABASE_URL` at the intended database and run `node --import tsx scripts/dining-catalogue.ts`. This creates `campus_private.dining_catalogue_v1` and inserts one content-addressed JSONB snapshot with branches, dishes, offers, floor layouts, table coordinates and upcoming slot templates. Identical snapshots are skipped. Live availability always checks the reservation ledger.
+
+Set `DINEOUT_STAFF_PINS` on the server to a JSON object mapping each enabled restaurant slug to a distinct private string PIN. Without a configured PIN for a branch, the staff workspace is a device-scoped sandbox. With a PIN, the merchant unlock lasts one hour. Enable this for every branch used in a shared staff demonstration. These are demo permissions. Real operations would require individual staff accounts, retention controls, verified menus and venue integrations.
+
+[Dining research](docs/dineout-research.md) · [Venue sources](docs/venue-sources.md) · [Dining photography](docs/dineout-photos.md)
+
+## Delivery and campus walkthrough
 
 1. Search for momos, compare different portion sizes, then add six steamed veg momos from Momo Junction. In the cart compare ₹145 + ₹20 with ₹180 − ₹50 + ₹20. Coupons replace item offers for that merchant. Campus offers assume demo eligibility.
 2. Add another preparation, a configurable cola combo, butter pav bhaji at Parle Pav House, paneer at Gulmohar Lunch Club and milk from Instamart. Compare pickup sequences, delivery windows and fees. Try **Arrive together**. Check **Orders** and use **Demo kitchen** to delay or reject an outstanding merchant. The refund is a simulation.
