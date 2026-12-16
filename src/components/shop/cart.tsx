@@ -20,6 +20,8 @@ import { expiry } from "@/lib/coupons";
 import { useShop } from "./store";
 import { Empty, Price, Sheet, Step } from "./ui";
 import "./checkout.css";
+import { SplitEditor } from "../dining/split";
+import { newSplit } from "@/lib/dining";
 function Preview() {
   const {
     bill: { route },
@@ -326,60 +328,95 @@ export function Cart() {
               Order with friends
             </Link>
             <button className="chip" onClick={() => toggle(!shared)}>
-              Roommate budgets
+              Pack budgets
+            </button>
+            <button
+              className="chip"
+              aria-pressed={!!cart.split}
+              onClick={() =>
+                change({
+                  ...cart,
+                  split: cart.split
+                    ? undefined
+                    : {
+                        ...newSplit(["You", "Roommate"]),
+                        mode: "Item-wise",
+                        caps: [
+                          cart.budgets.You ?? null,
+                          cart.budgets.Roommate ?? null,
+                        ],
+                        owners: bill.splitItems.map((i) => [i.owner]),
+                      },
+                })
+              }
+            >
+              {cart.split ? "Remove group split" : "Split with friends"}
             </button>
           </div>
-          {(shared ||
-            bill.shares.Roommate > 0 ||
-            Object.keys(cart.budgets).length > 0) && (
-            <section className="panel stack">
-              <h3>Split by meal value</h3>
-              <p>
-                Choose “Pack for” when editing a meal. Leave the cap blank for
-                no limit.
-              </p>
-              {Object.entries(bill.shares).map(([name, n]) => (
-                <label key={name}>
-                  {name} · {money(n)}
-                  <input
-                    type="range"
-                    min={0}
-                    max={2000}
-                    step={10}
-                    aria-label={name + " budget slider"}
-                    value={(cart.budgets[name] ?? 200000) / 100}
-                    onChange={(e) =>
-                      change({
-                        ...cart,
-                        budgets: {
-                          ...cart.budgets,
-                          [name]: Number(e.target.value) * 100,
-                        },
-                      })
-                    }
-                  />
-                  <input
-                    aria-label={name + " budget"}
-                    placeholder="Budget in ₹"
-                    type="number"
-                    min={0}
-                    value={
-                      cart.budgets[name] == null ? "" : cart.budgets[name] / 100
-                    }
-                    onChange={(e) => {
-                      const budgets = { ...cart.budgets };
-                      if (e.target.value)
-                        budgets[name] = Math.round(
-                          Number(e.target.value) * 100,
-                        );
-                      else delete budgets[name];
-                      change({ ...cart, budgets });
-                    }}
-                  />
-                </label>
-              ))}
+          {cart.split && (
+            <section className="panel">
+              <SplitEditor
+                split={cart.split}
+                set={(split) => change({ ...cart, split })}
+                amounts={bill.splitItems.map((i) => i.amount)}
+                labels={bill.splitItems.map((i) => i.name)}
+              />
             </section>
           )}
+          {!cart.split &&
+            (shared ||
+              bill.shares.Roommate > 0 ||
+              Object.keys(cart.budgets).length > 0) && (
+              <section className="panel stack">
+                <h3>Split by meal value</h3>
+                <p>
+                  Choose “Pack for” when editing a meal. Leave the cap blank for
+                  no limit.
+                </p>
+                {Object.entries(bill.shares).map(([name, n]) => (
+                  <label key={name}>
+                    {name} · {money(n)}
+                    <input
+                      type="range"
+                      min={0}
+                      max={2000}
+                      step={10}
+                      aria-label={name + " budget slider"}
+                      value={(cart.budgets[name] ?? 200000) / 100}
+                      onChange={(e) =>
+                        change({
+                          ...cart,
+                          budgets: {
+                            ...cart.budgets,
+                            [name]: Number(e.target.value) * 100,
+                          },
+                        })
+                      }
+                    />
+                    <input
+                      aria-label={name + " budget"}
+                      placeholder="Budget in ₹"
+                      type="number"
+                      min={0}
+                      value={
+                        cart.budgets[name] == null
+                          ? ""
+                          : cart.budgets[name] / 100
+                      }
+                      onChange={(e) => {
+                        const budgets = { ...cart.budgets };
+                        if (e.target.value)
+                          budgets[name] = Math.round(
+                            Number(e.target.value) * 100,
+                          );
+                        else delete budgets[name];
+                        change({ ...cart, budgets });
+                      }}
+                    />
+                  </label>
+                ))}
+              </section>
+            )}
         </div>
         <div className="stack">
           <section className="panel stack">

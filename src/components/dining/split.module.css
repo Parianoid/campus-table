@@ -1,0 +1,41 @@
+.editor {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+}
+.editor label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  min-width: 0;
+}
+.editor input[type] {
+  min-width: 0;
+}
+.editor .person input {
+  font-size: 14px !important;
+  padding: 9px !important;
+}
+.editor [role="alert"] {
+  color: #ae2800;
+  font-weight: 700;
+}
+.editor small {
+  color: #63616c;
+}
+.person {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.person label {
+  flex: 1;
+  min-width: 65px;
+}
+.person b {
+  overflow-wrap: anywhere;
+}
+.editor fieldset {
+  min-width: 0;
+}

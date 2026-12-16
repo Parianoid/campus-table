@@ -248,7 +248,12 @@ function Track({ order: o, kitchen }: { order: Order; kitchen: boolean }) {
           Simulated refund · {money(refund)} of {money(o.total)} to {o.payment}
         </p>
       )}
-      {o.shares.Roommate > 0 && !refund && (
+      {o.allocation && !refund && (
+        <p>
+          {o.allocation.map((a) => a.name + " " + money(a.amount)).join(" · ")}
+        </p>
+      )}
+      {!o.allocation && o.shares.Roommate > 0 && !refund && (
         <p>
           You {money(o.shares.You)} · Roommate {money(o.shares.Roommate)}
         </p>
@@ -283,7 +288,7 @@ export function Orders({ kitchen = false }: { kitchen?: boolean }) {
           </div>
         </>
       )}
-      {!kitchen && <PickupSummary/>}
+      {!kitchen && <PickupSummary />}
       {offline && (
         <button className="chip" onClick={() => sync()}>
           History unavailable · Retry

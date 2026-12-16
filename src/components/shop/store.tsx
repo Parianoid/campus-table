@@ -40,6 +40,10 @@ function useStore() {
       return;
     }
     const reset = next.lines !== cart.lines;
+    if (reset && next.split && next.split.mode === "Item-wise") {
+      next = { ...next, split: undefined };
+      notify("Basket changed. Review the group split.");
+    }
     if (reset)
       next = {
         ...next,

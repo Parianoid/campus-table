@@ -108,6 +108,7 @@ export async function POST(request: Request) {
           total,
           route: bill.route,
           shares: bill.shares,
+          allocation: bill.allocation,
           groups,
         });
       } else if (action === "event") {

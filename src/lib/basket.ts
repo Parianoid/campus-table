@@ -3,7 +3,9 @@ import { products } from "./products";
 import { ist, promotions } from "./coupons";
 import { extras, type Line } from "./options";
 import { routes, marketStop, gates } from "./routing";
+import { allocate, splitBill, type Split } from "./dining";
 export type Cart = {
+  split?: Split;
   lines: Line[];
   gate: number;
   mode: number;
@@ -151,19 +153,58 @@ export function quote(cart: Cart, first: boolean, now: number) {
     0,
   );
   const shares = { You: personal, Roommate: total - personal };
+  const splitItems = groups.flatMap((g) => {
+    const weights = g.lines.map(
+      (l) => (l.regular - (g.selected.code ? 0 : l.markdown)) * l.qty,
+    );
+    const amounts = allocate(g.total, weights);
+    return g.lines.map((l, i) => ({
+      name: l.name,
+      amount: amounts[i],
+      owner: l.owner,
+    }));
+  });
+  let allocation: { name: string; amount: number }[] | undefined;
+  let splitError = "";
+  if (cart.split) {
+    try {
+      const portions = splitBill(
+        splitItems.map((i) => i.amount),
+        cart.split,
+      );
+      allocation = cart.split.names.map((name, i) => ({
+        name,
+        amount: portions[i],
+      }));
+    } catch (e) {
+      splitError = e instanceof Error ? e.message : "Review split";
+    }
+  }
   const error =
     groups.find((g) => g.unavailable)?.unavailable ||
     route.reason ||
-    (Object.entries(shares).some(
-      ([name, n]) => cart.budgets[name] != null && n > cart.budgets[name],
-    ) &&
+    splitError ||
+    (!cart.split &&
+      Object.entries(shares).some(
+        ([name, n]) => cart.budgets[name] != null && n > cart.budgets[name],
+      ) &&
       "Personal budget exceeded") ||
     "";
-  return { groups, choices, route, total, error, shares };
+  return {
+    groups,
+    choices,
+    route,
+    total,
+    error,
+    shares,
+    allocation,
+    splitItems,
+  };
 }
 export const payments = ["UPI", "Card", "Cash"];
 type Bill = ReturnType<typeof quote>;
 export type Order = {
+  allocation?: Bill["allocation"];
   revised?: string;
   id: string;
   time: number;
