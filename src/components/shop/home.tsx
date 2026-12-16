@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import {
   ArrowRight,
   ChevronRight,
+  ConciergeBell,
   ShoppingBasket,
   UsersRound,
   Store,
@@ -100,7 +101,7 @@ const shortcuts = [
   ["/pickup", "Campus pickup", Store],
   ["/party", "Party order", UsersRound],
   ["/passes", "Meal passes", Ticket],
-  ["/food", "Multi-restaurant", Motorbike],
+  ["/dineout", "Dineout", ConciergeBell],
   ["/events", "Catering", PartyPopper],
 ] as const;
 const categories = [

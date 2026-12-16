@@ -181,6 +181,7 @@ function Cover({ r }: { r: Restaurant }) {
             <UsersRound size={17} />
             Start a party
           </Link>
+          <Link className="chip" href={"/dineout/restaurants/"+r.slug}>Dine here</Link>
           <a className="chip" href="#menu">
             <ShoppingBag size={16} />
             Add to combined order
