@@ -16,6 +16,7 @@ import {
   ConciergeBell,
   Ticket,
   Check,
+  Sparkles,
 } from "lucide-react";
 import { gates } from "@/lib/routing";
 import { money } from "@/lib/campus";
@@ -32,6 +33,7 @@ const tabs = [
   ["/offers", "Offers", BadgePercent],
   ["/orders", "Orders", ReceiptText],
   ["/dineout", "Dineout", ConciergeBell],
+  ["/drops", "Drops", Sparkles],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -76,7 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
             <ChevronDown size={16} />
           </button>
-          <nav>{nav[1]}{nav[8]}{nav.slice(2,7)}</nav>
+          <nav>{nav[9]}{nav[1]}{nav[8]}{nav.slice(2,7)}</nav>
           <div className="row">
             <Link className="desktop" href="/orders" aria-label="Orders">
               <ReceiptText />
@@ -115,6 +117,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </footer>
       <nav className="bottom">
         {nav[0]}
+        {nav[9]}
         {nav[8]}
         {nav[2]}
         {nav[3]}

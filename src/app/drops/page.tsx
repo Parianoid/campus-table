@@ -12,8 +12,8 @@
 import { useRef, useState } from "react";
 import styles from "./drops.module.css";
 
-const GOOD = "#1a9d5a";
-const GREY = "#c9c2ba";
+const GOOD = "var(--green)";
+const GREY = "#c7c9d1";
 
 /* ============================================================
    Tab 1 — Delivery drop
@@ -154,14 +154,14 @@ function DeliveryDrop() {
     }
   }
 
-  let marginBg = "#fdeaea";
-  let marginFg = "#d23b3b";
+  let marginBg = "#fdecea";
+  let marginFg = "#a92c21";
   if (margin >= 20) {
-    marginBg = "#e6f6ec";
-    marginFg = GOOD;
+    marginBg = "#e7f5ec";
+    marginFg = "var(--green)";
   } else if (margin >= 0) {
-    marginBg = "#fff4db";
-    marginFg = "#c98a00";
+    marginBg = "var(--peach)";
+    marginFg = "var(--action)";
   }
 
   return (
@@ -235,11 +235,11 @@ function DeliveryDrop() {
         <div className={styles.vs}>
           <div className={styles.box}>
             <div className={styles.boxT}>Order alone</div>
-            <div className={styles.boxV} style={{ color: "#6b6b6b" }}>₹40</div>
+            <div className={styles.boxV} style={{ color: "var(--muted)" }}>₹40</div>
           </div>
           <div className={styles.box}>
             <div className={styles.boxT}>In this drop</div>
-            <div className={styles.boxV} style={{ color: "#e06f10" }}>₹{fee}</div>
+            <div className={styles.boxV} style={{ color: "var(--action)" }}>₹{fee}</div>
           </div>
         </div>
         <div className={styles.marginRow}>
@@ -369,7 +369,7 @@ function DineoutHours() {
               <div className={styles.rname}>Chaayos · MPSTME gate</div>
               <div className={styles.slot}>Today · {hourLabel(h)}</div>
             </div>
-            <div className={styles.tierLabel} style={{ color: t.peak ? "#6b6b6b" : GOOD }}>
+            <div className={styles.tierLabel} style={{ color: t.peak ? "var(--muted)" : GOOD }}>
               {t.peak ? "Peak — full price" : t.label}
             </div>
           </div>
