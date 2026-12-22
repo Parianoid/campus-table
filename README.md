@@ -1,6 +1,6 @@
-# Campus Table V5
+# Cooked V5
 
-A Mumbai campus food-ordering demo for Food for Thought 2.0. [Open Campus Table](https://campus-table-beta.vercel.app). Menus, merchant participation, hours, addresses, prices, reviews, delivery operations, inventory and payments are illustrative. Use fictional names. No real payment data is needed.
+A Mumbai campus food-ordering demo for Food for Thought 2.0. [Open Cooked](https://eatcooked.vercel.app). Menus, merchant participation, hours, addresses, prices, reviews, delivery operations, inventory and payments are illustrative. Use fictional names. No real payment data is needed.
 
 ## Launch
 

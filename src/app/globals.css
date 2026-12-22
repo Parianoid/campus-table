@@ -622,3 +622,10 @@ footer svg {
     scroll-behavior: auto !important;
   }
 }
+
+/* Cooked wordmark: retain the compact header on mobile. */
+.brand { flex: 0 0 auto; }
+.brand .cooked-wordmark { width: 136px; height: auto; display: block; object-fit: contain; }
+@media (max-width: 640px) {
+  .brand .cooked-wordmark { width: clamp(72px, 22vw, 96px); }
+}

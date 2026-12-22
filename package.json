@@ -2,14 +2,14 @@
   "name": "campus-table",
   "version": "0.6.2",
   "private": true,
-  "description": "Campus Table · Mumbai campus food and pickup demo",
+  "description": "Cooked · Mumbai campus food and pickup demo",
   "author": "PrathamKapoor",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/PrathamKapoor/campus-table.git"
   },
-  "homepage": "https://campus-table-beta.vercel.app",
+  "homepage": "https://eatcooked.vercel.app",
   "bugs": {
     "url": "https://github.com/PrathamKapoor/campus-table/issues"
   },

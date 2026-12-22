@@ -303,6 +303,6 @@ export default function CampusDropsPage() {
       <button className={"choice " + styles.switch} aria-pressed={tab==="dineout"} onClick={() => setTab("dineout")}><span className={styles.iconTile}><Utensils size={24}/></span><span><strong>Dineout hours</strong><small>Student tables and study passes</small></span><ArrowRight size={18}/></button>
     </div>
     <DeliveryDrop active={tab==="delivery"}/><DineoutHours active={tab==="dineout"}/>
-    <p className={styles.fine}>Campus Table competition demo · All orders, prices, participants and occupancy are illustrative. Not affiliated with Swiggy.</p>
+    <p className={styles.fine}>Cooked competition demo · All orders, prices, participants and occupancy are illustrative. Not affiliated with Swiggy.</p>
   </div>;
 }

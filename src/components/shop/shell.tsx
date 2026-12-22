@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import {
@@ -62,13 +63,8 @@ export function Shell({ children }: { children: ReactNode }) {
       </a>
       <header className="top">
         <div className="frame spread">
-          <Link href="/" className="brand" aria-label="Campus Table home">
-            <span>
-              <Utensils size={24} strokeWidth={2.8} />
-            </span>
-            <b>
-              campus<span>table</span>
-            </b>
+          <Link href="/" className="brand" aria-label="Cooked home">
+            <Image src="/cooked-wordmark.webp" width={600} height={206} alt="Cooked" priority className="cooked-wordmark" />
           </Link>
           <button className="loc" onClick={() => select(true)}>
             <MapPin size={20} />
@@ -100,7 +96,7 @@ export function Shell({ children }: { children: ReactNode }) {
           children
         ) : (
           <div className="skeleton" role="status">
-            Loading Campus Table…
+            Loading Cooked…
           </div>
         )}
       </main>
@@ -111,7 +107,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link href="/kitchen">Demo kitchen</Link>
         </div>
         <p>
-          Campus Table · MPSTME Mumbai. Illustrative menus, prices, ratings,
+          Cooked · MPSTME Mumbai. Illustrative menus, prices, ratings,
           stock and travel estimates. All payments and fulfilment are simulated.
         </p>
       </footer>
