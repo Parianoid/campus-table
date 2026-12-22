@@ -1,0 +1,58 @@
+/* Cooked guided tutorial — fully namespaced (.ct-*) so it never touches app styles */
+.ct-launch{position:fixed;left:16px;bottom:16px;z-index:9000;display:inline-flex;align-items:center;gap:8px;
+  padding:11px 15px;border-radius:999px;background:var(--ink,#19191d);color:#fff;font-weight:700;font-size:14px;
+  box-shadow:0 8px 24px rgba(10,10,12,.28);cursor:pointer;border:none}
+.ct-launch:hover{background:#000}
+.ct-launch .ct-dot{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--orange,#ff5200);
+  align-items:center;justify-content:center}
+.ct-launch small{font-weight:600;opacity:.85}
+@media (max-width:760px){.ct-launch{bottom:78px}}
+
+.ct-overlay{position:fixed;inset:0;z-index:9100;pointer-events:none}
+.ct-ring{position:fixed;border-radius:14px;border:2.5px solid var(--orange,#ff5200);
+  box-shadow:0 0 0 9999px rgba(12,12,16,.55),0 0 0 4px rgba(255,82,0,.25);
+  transition:all .25s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.ct-backdrop{position:fixed;inset:0;background:rgba(12,12,16,.55);pointer-events:none}
+
+.ct-card{position:fixed;z-index:9200;width:min(360px,calc(100vw - 32px));background:#fff;color:var(--ink,#19191d);
+  border-radius:18px;box-shadow:0 18px 50px rgba(10,10,12,.35);padding:18px 18px 16px;pointer-events:auto;
+  font:15px/1.5 "DM Sans Variable",system-ui,sans-serif}
+.ct-card.ct-center{left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,calc(100vw - 32px))}
+
+.ct-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ct-count{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--muted,#646674)}
+.ct-count b{color:var(--orange,#ff5200)}
+.ct-x{background:none;border:none;color:var(--muted,#646674);cursor:pointer;display:inline-flex;padding:4px;border-radius:8px}
+.ct-x:hover{background:var(--soft,#f5f6f8)}
+.ct-bar{height:6px;border-radius:999px;background:var(--line,#e7e7eb);overflow:hidden;margin-bottom:14px}
+.ct-bar i{display:block;height:100%;background:var(--orange,#ff5200);border-radius:999px;transition:width .3s ease}
+
+.ct-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange,#ff5200);margin-bottom:6px}
+.ct-card h3{font-size:19px;font-weight:830;letter-spacing:-.02em;margin:0 0 6px;line-height:1.2}
+.ct-card p{margin:0;color:var(--muted,#646674);font-size:14px}
+.ct-hint{margin-top:10px;display:flex;gap:8px;align-items:flex-start;background:var(--peach,#ffede3);
+  border-radius:12px;padding:9px 11px;font-size:13px;color:var(--action,#c53e00);font-weight:600}
+
+.ct-actions{display:flex;align-items:center;gap:8px;margin-top:16px}
+.ct-actions .ct-spacer{flex:1}
+.ct-btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;cursor:pointer;border:none}
+.ct-btn.pri{background:var(--orange,#ff5200);color:#fff}
+.ct-btn.pri:hover{background:var(--action,#c53e00)}
+.ct-btn.ghost{background:var(--soft,#f5f6f8);color:var(--ink,#19191d)}
+.ct-btn.ghost:hover{background:#ececf1}
+.ct-skip{background:none;border:none;color:var(--muted,#646674);font-size:13px;font-weight:600;cursor:pointer;padding:6px}
+.ct-skip:hover{color:var(--ink,#19191d)}
+
+/* order-type chooser */
+.ct-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ct-choice{display:flex;flex-direction:column;gap:4px;text-align:left;border:1.5px solid var(--line,#e7e7eb);
+  background:#fff;border-radius:14px;padding:12px;cursor:pointer}
+.ct-choice:hover{border-color:var(--orange,#ff5200);background:var(--peach,#ffede3)}
+.ct-choice .ct-ci{display:inline-flex;width:34px;height:34px;border-radius:10px;background:var(--peach,#ffede3);
+  color:var(--action,#c53e00);align-items:center;justify-content:center;margin-bottom:2px}
+.ct-choice b{font-size:14px;font-weight:800}
+.ct-choice small{font-size:12px;color:var(--muted,#646674);line-height:1.35}
+@media (max-width:520px){.ct-choices{grid-template-columns:1fr}}
+
+.ct-done-ico{display:inline-flex;width:46px;height:46px;border-radius:50%;background:var(--green,#10753b);
+  color:#fff;align-items:center;justify-content:center;margin-bottom:10px}
